@@ -12,12 +12,13 @@ less on how much of the job is automated than on which part:
 - **Periphery → winner-take-all.** When it takes over the tasks where skill matters
   least, pay spreads out and the best workers pull ahead.
 
-This repository will hold the paper's companion website and data release: measures of
-core and peripheral exposure to AI, prospective AI, and earlier automation for 923
-occupations and their tasks.
+This repository holds the paper's companion website, [partialautomation.org](https://partialautomation.org),
+served by GitHub Pages from `docs/`: measures of core and peripheral exposure to AI, prospective AI, and earlier
+automation for 923 occupations and their tasks, with the data release on its Data page
+([partialautomation.org/data.html](https://partialautomation.org/data.html)).
 
-## Status
+The full replication package of the paper is at
+[tianyufan-econ/partial-automation-replication](https://github.com/tianyufan-econ/partial-automation-replication).
 
-In preparation. The website and the data are not yet published. Until then,
-[partialautomation.org](https://partialautomation.org) shows a placeholder page, served by GitHub Pages
-from `docs/`.
+If you use these data, please cite the paper: Fan, Tianyu, and Pascual Restrepo (2026). "A Theory of Partial
+Automation: Will Jobs be Commoditized or Winner-Take-All?" Working paper.

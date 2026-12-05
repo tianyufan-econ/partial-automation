@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theory · Partial Automation</title>
+<meta name="description" content="Why it matters which components of a job a technology automates, in three pictures.">
+<!-- shared head: written by build.py -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/vendor/fonts/Geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://partialautomation.org/theory.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Partial Automation">
+<meta property="og:title" content="Theory · Partial Automation">
+<meta property="og:description" content="Why it matters which components of a job a technology automates, in three pictures.">
+<meta property="og:url" content="https://partialautomation.org/theory.html">
+<meta property="og:image" content="https://partialautomation.org/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Will jobs be commoditized or winner-take-all? Core automation levels pay out; peripheral automation spreads it.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /shared head -->
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/vendor/d3/d3.min.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/model.js"></script>
+<style>
+  .col-h { font-weight: 600; font-size: 16px; margin: 0 0 2px; display: flex; align-items: center; gap: 8px; }
+  .col-s { font-size: 14px; color: var(--ink-2); margin: 0 0 12px; min-height: 2.9em; }
+  main h2 { margin-top: 48px; margin-bottom: 12px; }
+  /* A pair of plots, core beside periphery, is one figure: one card, one control, one caption. */
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 36px; }
+  .pair > div + div { border-left: 1px solid var(--border); padding-left: 36px; margin-left: -18px; }
+  @media (max-width: 860px) { .pair { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .pair > div + div { border-left: 0; padding-left: 0; margin-left: 0; border-top: 1px solid var(--border); padding-top: 20px; } }
+  .figctl { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .figcap { font-size: 14px; color: var(--ink-2); margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border); max-width: none; }
+  p.figcap { text-wrap: pretty; }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .trio div { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; }
+  .trio .l { font-size: 13px; color: var(--ink-2); display: block; }
+  .trio .v { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="long">Core → commoditization. Periphery → winner-take-all.</h1>
+  <p class="lede">Workers hand some components of their job to a technology and keep the rest. Who gains depends on whether it takes the core or the periphery, and on who can move to other jobs.</p>
+
+  <h2>1. Skill matters more at the core</h2>
+  <div class="grid-2">
+    <div class="card"><div id="fig-core"></div></div>
+    <div class="prose">
+      <p>Better workers are better at every component of a job, but the gap is widest at the <strong>core</strong> and narrowest at the <strong>periphery</strong>.</p>
+      <p class="small">Strategy is core for a lawyer; document review is peripheral. Coreness is not importance or time spent, and it belongs to a component within a job.</p>
+    </div>
+  </div>
+
+  <h2>2. Workers hand over what the technology does relatively better</h2>
+  <div class="card">
+    <div class="figctl">
+      <label class="small">Technology capability <input type="range" id="cap" min="0.05" max="0.95" step="0.01" value="0.55" aria-label="Technology capability"></label>
+      <span class="small muted">from the first worker adopting it to everyone adopting it. An illustrative example from the paper’s model, not an estimate.</span>
+    </div>
+    <div class="pair">
+      <div><p class="col-h"><span class="pill-core">Core technology</span></p><p class="col-s">Less skilled workers hand over more of the core. The most skilled may not use it at all.</p><div id="deleg-core"></div></div>
+      <div><p class="col-h"><span class="pill-peri">Peripheral technology</span></p><p class="col-s">The most skilled hand over more of the periphery. The least skilled may not use it at all.</p><div id="deleg-peri"></div></div>
+    </div>
+    <p class="figcap">Shaded: components handed to the technology, for workers from the least skilled (bottom) to the most skilled (top). A test of a technology’s type: if use falls with skill within a job, it automates the core.</p>
+  </div>
+
+  <h2>3. Prices adjust, and mobility decides who keeps the gains</h2>
+  <div class="card">
+    <div class="figctl">
+      <label class="small">Technology capability <input type="range" id="cap2" min="0.05" max="0.95" step="0.01" value="0.55" aria-label="Technology capability"></label>
+      <span class="small muted">the same setting as above; both charts share one vertical scale.</span>
+    </div>
+    <div class="pair">
+      <div><p class="col-h"><span class="pill-core">Core automation: commoditization</span></p><p class="col-s">Mobile generalists gain, so they compete the gain away and the job’s price falls. Top incumbents gained little and lose.</p><div id="wage-core"></div><div class="trio" id="trio-core"></div></div>
+      <div><p class="col-h"><span class="pill-peri">Peripheral automation: winner-take-all</span></p><p class="col-s">Generalists gain nothing, so they leave and the price holds. Top incumbents keep their gains.</p><div id="wage-peri"></div><div class="trio" id="trio-peri"></div></div>
+    </div>
+    <div class="legend figcap" id="wage-legend"></div>
+  </div>
+
+  <h2>What the theory predicts</h2>
+  <div class="table-wrap">
+  <table class="data predict">
+    <tr><th></th><th><span class="pill-core">Core → commoditization</span></th><th><span class="pill-peri">Periphery → winner-take-all</span></th></tr>
+    <tr><td>Who gains most in productivity</td><td>Least skilled</td><td>Most skilled</td></tr>
+    <tr><td>Wage differences within the job</td><td>Compress</td><td>Widen</td></tr>
+    <tr><td>Price of the job’s output</td><td>Falls sharply</td><td>Falls little</td></tr>
+    <tr><td>Top incumbents</td><td>Real wage losses</td><td>Real wage gains</td></tr>
+    <tr><td>Least skilled</td><td>Gain; more may enter or fewer leave</td><td>Leave the job, or lose if they stay</td></tr>
+    <tr><td>Employment in the job</td><td>Can rise or fall</td><td>Falls</td></tr>
+  </table>
+  </div>
+
+  <details class="more">
+    <summary>Model details</summary>
+    <p class="note" style="margin-top:8px">A numerical version of the paper’s example with mobile generalists and locked-in specialists. Within the job, output is a CES aggregate of components
+      with elasticity 0.5. A worker of skill a has log productivity a·x at component x, from 0 (most peripheral) to 1 (most core); the charts put the core on the left, as everywhere on the site. The technology has log productivity ψ + b·x on the
+      components it can reach, with b above every worker’s skill for a core technology and below it for a peripheral one, and using it costs output. Generalists have the lowest skill
+      and work in every job; the job is 10% of the economy; prices follow the paper’s first-order formula for this case. Both charts share one vertical scale. An illustration of the
+      mechanism, not a calibration.</p>
+  </details>
+  <p class="btnrow" style="margin-top:18px"><a class="btn" href="evidence.html">See the evidence</a> <a class="btn" href="jobs.html">Find a job</a></p>
+</main>
+<script src="assets/theory.js"></script>
+</body>
+</html>

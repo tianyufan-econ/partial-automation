@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technologies · Partial Automation</title>
+<meta name="description" content="Where 36 automation technologies land on the core-periphery ladder of the jobs they reach.">
+<!-- shared head: written by build.py -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/vendor/fonts/Geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://partialautomation.org/technologies.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Partial Automation">
+<meta property="og:title" content="Technologies · Partial Automation">
+<meta property="og:description" content="Where 36 automation technologies land on the core-periphery ladder of the jobs they reach.">
+<meta property="og:url" content="https://partialautomation.org/technologies.html">
+<meta property="og:image" content="https://partialautomation.org/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Will jobs be commoditized or winner-take-all? Core automation levels pay out; peripheral automation spreads it.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /shared head -->
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/vendor/d3/d3.min.js"></script>
+<script src="assets/common.js"></script>
+</head>
+<body>
+<main>
+  <h1>Which technologies reach the core?</h1>
+  <p class="lede">Average coreness of the tasks each technology can perform. Left of the line: more core than peripheral.</p>
+
+  <div class="card" style="margin-bottom:18px">
+    <p class="chart-title">By technology group</p>
+    <p class="chart-sub">Mean coreness of exposed tasks, unweighted. The occupation-level measures elsewhere on this site also weight tasks by time and importance.</p>
+    <div id="groups"></div>
+  </div>
+  <div class="card">
+    <p class="chart-title">By technology family</p>
+    <p class="chart-sub">Disc area: number of tasks the family can perform. Hover for the definition the model was given, or click a dot to read it in the table below.</p>
+    <div id="fams"></div>
+  </div>
+  <p class="note" style="margin-top:10px">The model assesses each task against these 36 families, in a session separate from the coreness ranking. Dates are the decades the technology
+    emerged and diffused, from the codebook; the model never sees them. A task can be performed by several families.</p>
+  <details id="fam-details" style="margin-top:12px"><summary>All 36 families, with their definitions</summary>
+    <div class="table-wrap" style="margin-top:8px"><table class="data" id="fam-table"></table></div></details>
+</main>
+<script src="assets/technologies.js"></script>
+</body>
+</html>

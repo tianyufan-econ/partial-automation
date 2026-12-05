@@ -1,0 +1,98 @@
+[
+ {
+  "path": "data/tasks/coreness_tasks.csv",
+  "rows": 18796,
+  "columns": 26,
+  "bytes": 12328486
+ },
+ {
+  "path": "data/tasks/technology_tasks.csv",
+  "rows": 18796,
+  "columns": 23,
+  "bytes": 6758463
+ },
+ {
+  "path": "data/exposure/onet_occupation_exposure.csv",
+  "rows": 923,
+  "columns": 21,
+  "bytes": 302382
+ },
+ {
+  "path": "data/exposure/census_occupation_exposure.csv",
+  "rows": 306,
+  "columns": 19,
+  "bytes": 105901
+ },
+ {
+  "path": "data/exposure/census_exposure_other_models.csv",
+  "rows": 3060,
+  "columns": 6,
+  "bytes": 254612
+ },
+ {
+  "path": "data/exposure/model_agreement.csv",
+  "rows": 7,
+  "columns": 5,
+  "bytes": 830
+ },
+ {
+  "path": "data/technology_families.csv",
+  "rows": 36,
+  "columns": 11,
+  "bytes": 9173
+ },
+ {
+  "path": "data/crosswalks/onet_to_occ1990dd.csv",
+  "rows": 947,
+  "columns": 3,
+  "bytes": 17818
+ },
+ {
+  "path": "data/crosswalks/onet_oews_weights.csv",
+  "rows": 923,
+  "columns": 2,
+  "bytes": 23047
+ },
+ {
+  "path": "data/panel/occupation_panel.csv",
+  "rows": 306,
+  "columns": 129,
+  "bytes": 746623
+ },
+ {
+  "path": "data/panel/occupation_group_panel.csv",
+  "rows": 1223,
+  "columns": 50,
+  "bytes": 1026196
+ },
+ {
+  "path": "data/full_automation_occupations.csv",
+  "rows": 20,
+  "columns": 4,
+  "bytes": 2511
+ },
+ {
+  "path": "codebook.csv",
+  "rows": 340,
+  "columns": 7,
+  "bytes": 48614
+ },
+ {
+  "path": "analysis/",
+  "rows": null,
+  "columns": null,
+  "bytes": 3121580
+ },
+ {
+  "path": "prompts/coreness_prompt.md",
+  "rows": null,
+  "columns": null,
+  "bytes": 21111
+ },
+ {
+  "path": "prompts/technology_prompt.md",
+  "rows": null,
+  "columns": null,
+  "bytes": 66836
+ }
+]

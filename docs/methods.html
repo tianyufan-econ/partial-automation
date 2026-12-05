@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods · Partial Automation</title>
+<meta name="description" content="How the coreness ranking and the technology exposure measures are made, with the full prompts.">
+<!-- shared head: written by build.py -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/vendor/fonts/Geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://partialautomation.org/methods.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Partial Automation">
+<meta property="og:title" content="Methods · Partial Automation">
+<meta property="og:description" content="How the coreness ranking and the technology exposure measures are made, with the full prompts.">
+<meta property="og:url" content="https://partialautomation.org/methods.html">
+<meta property="og:image" content="https://partialautomation.org/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Will jobs be commoditized or winner-take-all? Core automation levels pay out; peripheral automation spreads it.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /shared head -->
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="assets/common.js"></script>
+<style>
+  .prompt { max-height: 75vh; overflow: auto; padding: 4px 22px 18px; font-size: 16px; line-height: 1.55; }
+  .prompt h3 { font-size: 18px; margin: 26px 0 8px; }
+  .prompt h4 { font-size: 16px; margin: 20px 0 6px; }
+  .prompt h5, .prompt h6 { font-size: 16px; margin: 16px 0 4px; }
+  .prompt code { background: var(--surface-2); border-radius: 4px; padding: 0 4px; }
+  .prompt pre { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; overflow-x: auto; }
+  .prompt pre code { background: none; padding: 0; }
+  .prompt blockquote { border-left: 3px solid var(--axis); margin: 10px 0; padding: 2px 0 2px 12px; color: var(--ink-2); }
+  .prompt table { border-collapse: collapse; font-size: 14px; }
+  .prompt th, .prompt td { border-bottom: 1px solid var(--grid); padding: 4px 8px; text-align: left; vertical-align: top; }
+  .prompt hr { margin: 18px 0; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+  .steps li { counter-increment: s; padding-left: 34px; position: relative; margin: 0 0 10px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--surface-2); color: var(--ink-2); font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  .todo { border: 1px dashed var(--axis); border-radius: 8px; padding: 8px 12px; font-size: 14px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<main>
+  <h1>How the measures are made</h1>
+  <p class="lede">Two measures, built in separate sessions so that neither can influence the other: a ranking of each occupation's tasks from core to periphery,
+    and a classification of which technologies can perform each task. Both cover the 923 occupations and 18,796 tasks of O*NET 30.2. The full prompts are below, with only internal revision labels removed.</p>
+
+  <div class="grid-2" style="margin-top:20px">
+    <div class="card">
+      <h2 style="margin:2px 0 6px;font:600 18px/1.3 var(--font);letter-spacing:0">1. Coreness</h2>
+      <ol class="steps small">
+        <li>The model sees the occupation's title, its O*NET description, and its full task list. Nothing on importance, frequency, or technology.</li>
+        <li>It states what the occupation is distinctively paid to do, and what separates its best workers from the rest.</li>
+        <li>It judges, task by task, how much more a highly skilled worker gets done than a less skilled one, in proportional terms.</li>
+        <li>It returns one ranking of all tasks, with a one-clause reason for each. It is told not to rank a task higher because it is important, frequent, prestigious, or senior, nor lower because it is routine.</li>
+      </ol>
+      <p class="small">Coreness of a task is (K − rank)/(K − 1) for an occupation with K tasks: 1 for its most core task, 0 for its most peripheral.</p>
+      <p class="small">Baseline model: Claude Fable 5.2, one fresh session per occupation. Robustness: Claude Opus 5.5, GPT-6.2 Sol and GPT-6 Astra, whose rankings
+        have a median within-occupation rank correlation with the baseline of <span id="agree-c1"></span>, <span id="agree-c2"></span> and <span id="agree-c3"></span>.</p>
+    </div>
+    <div class="card">
+      <h2 style="margin:2px 0 6px;font:600 18px/1.3 var(--font);letter-spacing:0">2. Technology exposure</h2>
+      <ol class="steps small">
+        <li>The model sees the occupation's title, description, up to ten job titles reported by its workers, and its task list. Nothing on coreness.</li>
+        <li>For each task, it decides whether a technology deployable today can perform nearly all of it, or a substantial, explicit component, in a way that materially reduces human input.
+          Assistance, speed-ups, and recommendations do not count.</li>
+        <li>If so, it names the class (robotics, dedicated equipment, deterministic software, AI) and the closest of 36 technology families.</li>
+        <li>For every task no technology can perform in full, it names the main remaining constraint: AI capability, physical presence, an accountable person, or personal contact.</li>
+      </ol>
+      <p class="small">A task is exposed to a class if any of its matches is in that class. Past automation = robotics, equipment, or software. Prospective AI adds to current AI the tasks
+        whose main remaining constraint is AI capability: <span id="n-aip"></span> tasks on top of current AI's <span id="n-ai"></span>. The prompt also asks for exploratory fields (scenario bands, autonomy) that no result uses.</p>
+      <p class="small">Baseline model: Claude Fable 5.2. Robustness: Claude Opus 5.5, GPT-6.2 Sol and GPT-6 Astra agree with the baseline on the past-automation flag for <span id="agree-t1"></span>, <span id="agree-t2"></span> and <span id="agree-t3"></span> of tasks.</p>
+    </div>
+  </div>
+
+  <h2>From tasks to occupations</h2>
+  <p class="prose">With task weights w (O*NET frequency, importance, and relevance: task time × importance × relevance), coreness c, and d = 1 if the technology can perform the task,
+    core exposure is C = 2 Σ w·d·c / Σ w and peripheral exposure is P = 2 Σ w·d·(1 − c) / Σ w. Their average is the weighted share of exposed tasks.
+    Census occupations average their O*NET occupations with May 2025 OEWS wage-bill weights. <a href="data.html">Download everything →</a></p>
+
+  <h2 id="coreness-prompt">The coreness prompt</h2>
+  <p class="small"><a href="downloads/prompts/coreness_prompt.md" download>Download as Markdown</a>. The model's input fills the three bracketed fields at the end.</p>
+  <div class="card prompt" id="p-core" tabindex="0" aria-label="Coreness prompt"></div>
+
+  <h2 id="technology-prompt">The technology prompt</h2>
+  <p class="small"><a href="downloads/prompts/technology_prompt.md" download>Download as Markdown</a>. The input payload at the end is filled per occupation; the model returns JSON.</p>
+  <div class="card prompt" id="p-tech" tabindex="0" aria-label="Technology prompt"></div>
+
+  <p class="note" style="margin-top:14px">The prompts are shown as the models received them, with two kinds of edit: we removed our internal revision labels (the coreness prompt's title
+    and a line recording its revision history; the technology prompt's schema label and one sentence referring to an earlier internal run), and the page formats the text for reading.
+    The downloadable files are the text itself.</p>
+</main>
+<script>
+(async () => {
+  await PA.init();
+  const pct = (v) => Math.round(100 * v) + "%";
+  try {
+    const meta = await PA.load("data/meta.json");
+    // meta.agreement lists Claude Opus 5.5, GPT-6.2 Sol and GPT-6 Astra in that order (build.py MODELS).
+    [0, 1, 2].forEach((i) => {
+      document.getElementById(`agree-c${i + 1}`).textContent = meta.agreement.coreness[i].toFixed(2);
+      document.getElementById(`agree-t${i + 1}`).textContent = pct(meta.agreement.technology[i]);
+    });
+    document.getElementById("n-aip").textContent = meta.n_aip_extra.toLocaleString("en-US");
+    document.getElementById("n-ai").textContent = meta.n_ai.toLocaleString("en-US");
+  } catch (e) { /* numbers stay blank */ }
+  for (const [id, file] of [["p-core", "coreness_prompt"], ["p-tech", "technology_prompt"]]) {
+    const el = document.getElementById(id);
+    el.innerHTML = await PA.load(`data/prompts/${file}.json`);   // our own build output
+    if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }], throwOnError: false });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use these data, please cite the paper."
+title: "A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All? (data release)"
+version: "1.0"
+authors:
+  - family-names: Fan
+    given-names: Tianyu
+    affiliation: Princeton University
+  - family-names: Restrepo
+    given-names: Pascual
+    affiliation: Yale University
+license: CC-BY-4.0
+preferred-citation:
+  type: report
+  title: "A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All?"
+  authors:
+    - family-names: Fan
+      given-names: Tianyu
+    - family-names: Restrepo
+      given-names: Pascual
+  year: 2026

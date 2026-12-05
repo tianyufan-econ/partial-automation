@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence · Partial Automation</title>
+<meta name="description" content="How occupations whose core or periphery was exposed to automation fared, 1980 to 2019.">
+<!-- shared head: written by build.py -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/vendor/fonts/Geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://partialautomation.org/evidence.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Partial Automation">
+<meta property="og:title" content="Evidence · Partial Automation">
+<meta property="og:description" content="How occupations whose core or periphery was exposed to automation fared, 1980 to 2019.">
+<meta property="og:url" content="https://partialautomation.org/evidence.html">
+<meta property="og:image" content="https://partialautomation.org/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Will jobs be commoditized or winner-take-all? Core automation levels pay out; peripheral automation spreads it.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /shared head -->
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/vendor/d3/d3.min.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/charts.js"></script>
+</head>
+<body>
+<main>
+  <h1 class="long">Where automation reached the core, wage gaps inside jobs narrowed. Where it reached the periphery, they widened.</h1>
+  <p class="lede">Comparisons across 306 occupations from 1980 to 2017–19, with controls for other shocks. The paper reads them as the two regimes at work:
+    <span class="rgs"><span class="rg core">Core → commoditization</span> <span class="rg peri">Periphery → winner-take-all</span></span></p>
+  <p class="small" style="max-width:64ch;margin:0 0 6px">Two caveats: they show wage changes relative to other jobs, not whether anyone's real pay fell, and they compare everyone working in a job, not the same workers over time.</p>
+  <p class="small linkrow" id="evid-links" style="margin-top:6px"><a href="methods.html">How the measures are made</a> <a href="data.html">Data and estimates</a> <span id="paper-ref"></span></p>
+
+  <h2 id="profiles" style="margin-top:32px">Wages along the distribution within occupations</h2>
+  <div class="controls">
+    <span><span class="ctl-label">Controls</span><span id="seg-spec"></span></span>
+  </div>
+  <p class="fig-claim" id="claim" style="max-width:64ch;margin:14px 0 12px"></p>
+  <div class="card">
+    <div id="legend"></div>
+    <div id="profile"></div>
+  </div>
+  <details class="small" style="margin-top:6px"><summary>The numbers in this chart</summary>
+    <div class="table-wrap" style="margin-top:8px"><table class="data" id="profile-table"></table></div></details>
+  <p class="note" id="profile-note">Each point is the coefficient on core or peripheral exposure to the automation of 1980–2020 (robots, equipment, software; no AI), entered together, in a regression of the change
+    in the log hourly wage at that percentile, per unit of exposure (a job with every task exposed has core and peripheral exposure averaging 1). 306 occupations weighted by 1980 wage earners; robust standard errors. These are comparisons across occupations in repeated cross sections:
+    relative changes among everyone in a job, not the real wage path of incumbents who stay.</p>
+
+  <h2 id="outcomes">Dispersion, mean wages, top wages, employment</h2>
+  <p class="small" style="margin:0 0 4px">Uses the controls chosen above.</p>
+  <div class="controls"><span class="ctl-label">Full automation</span><div id="seg-fr"></div></div>
+  <div class="card">
+    <div class="legend" style="margin-bottom:6px">
+      <span class="key"><span class="sw dot" style="background:var(--core)"></span>Core exposure → commoditization</span>
+      <span class="key"><span class="sw dot" style="background:var(--peri)"></span>Peripheral exposure → winner-take-all</span>
+      <span class="muted">Bars: 95% confidence intervals.</span>
+    </div>
+    <div id="coef"></div>
+  </div>
+  <div class="table-wrap" style="margin-top:12px"><table class="data" id="coef-table"></table></div>
+  <p class="note" id="fr-note"></p>
+
+  <h2 id="ai">Which regime each technology brings</h2>
+  <div class="card"><div id="shares"></div></div>
+  <p class="note" style="margin-top:8px">Share of US employment in occupations where the technology reaches more of the core than the periphery, and the reverse. 923 O*NET occupations, May 2025 OEWS
+    employment. Exposure, not a forecast. <a href="landscape.html#tech=ai">Every occupation</a></p>
+</main>
+<script src="assets/evidence.js"></script>
+</body>
+</html>

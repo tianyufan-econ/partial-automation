@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data · Partial Automation</title>
+<meta name="description" content="Download task-level coreness and technology exposure for 18,796 O*NET tasks, occupation-level measures, and the codebook.">
+<!-- shared head: written by build.py -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/vendor/fonts/Geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://partialautomation.org/data.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Partial Automation">
+<meta property="og:title" content="Data · Partial Automation">
+<meta property="og:description" content="Download task-level coreness and technology exposure for 18,796 O*NET tasks, occupation-level measures, and the codebook.">
+<meta property="og:url" content="https://partialautomation.org/data.html">
+<meta property="og:image" content="https://partialautomation.org/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Will jobs be commoditized or winner-take-all? Core automation levels pay out; peripheral automation spreads it.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /shared head -->
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/common.js"></script>
+</head>
+<body>
+<main>
+  <h1>Download the measures</h1>
+  <p class="lede">Every number on this site comes from these files. Data under CC BY 4.0; please cite the paper.</p>
+  <p><a id="zip" class="btn primary" href="#">Download everything (.zip)</a> <span class="small" id="zip-size"></span></p>
+
+  <h2>Full replication package</h2>
+  <p>The code and data that reproduce every table, figure and number in the paper's empirical sections and appendix, from the
+    task measures of all four models to the regressions, are on GitHub:
+    <a href="https://github.com/tianyufan-econ/partial-automation-replication">partial-automation-replication</a>. The download on this page is the lighter release: the measures, the
+    panels, and code for the main text.</p>
+
+  <h2>Files</h2>
+  <div class="table-wrap"><table class="data" id="files"><tr><th>File</th><th class="num">Rows</th><th class="num">Columns</th><th class="num">Size</th><th>What it is</th></tr></table></div>
+
+  <h2>Use it in a few lines</h2>
+  <div class="grid-2">
+    <div class="card"><p class="chart-title">Python</p><pre class="code">import pandas as pd
+url = "https://partialautomation.org/downloads/data/exposure/onet_occupation_exposure.csv"
+x = pd.read_csv(url)
+# core and peripheral exposure to current AI, by SOC 2018 code
+soc = (x.assign(w=x.oews_employment_2025)
+         .groupby("soc2018_code")
+         .apply(lambda d: (d[["core_ai", "peri_ai"]].mul(d.w, axis=0).sum() / d.w.sum())))</pre></div>
+    <div class="card"><p class="chart-title">Stata, from the unzipped download</p><pre class="code">import delimited using "data/exposure/onet_occupation_exposure.csv", clear
+* tilt toward the core under AI and under past automation
+gen tilt_ai   = core_ai   - peri_ai
+gen tilt_past = core_past - peri_past
+collapse (mean) core_* peri_* [aw = oews_employment_2025], by(soc2018_code)</pre></div>
+  </div>
+  <p class="note" style="margin-top:8px">Keys: O*NET-SOC 2019 (<code>onet_soc_code</code>), SOC 2018 (<code>soc2018_code</code>), and the 306 Census occupations of Autor et al. (2024)
+    (<code>occ1990dd_18</code>). Technology groups: <code>robeq</code> robotics or dedicated equipment, <code>soft</code> software, <code>past</code> any of the three,
+    <code>ai</code> current AI, <code>aip</code> prospective AI.</p>
+
+  <h2>Codebook</h2>
+  <p class="small">Every column of every file, with its meaning. Also in <code>codebook.csv</code> of the download.</p>
+  <details class="more" id="cb-details"><summary id="cb-summary">Show the codebook</summary>
+    <div class="controls" style="margin-top:10px"><input type="search" id="cb-q" placeholder="Filter columns, e.g. coreness, bottleneck, wage" style="width:min(420px,100%)" aria-label="Filter codebook"></div>
+    <div class="table-wrap"><table class="data" id="cb"></table></div>
+  </details>
+
+  <h2>How the measures were made</h2>
+  <div class="prose">
+    <p><strong>Coreness.</strong> For each of the 923 O*NET 30.2 occupations, a language model (baseline: Claude Fable 5.2) sees the title, description, and task list, states what
+      separates the best workers from the rest, estimates the performance gap at each task, and ranks the tasks. It is told not to rank a task higher because it is important,
+      frequent, or prestigious. Rankings from Claude Opus 5.5, GPT-6.2 Sol and GPT-6 Astra agree closely (median within-occupation rank correlation with the baseline <span id="agree-c1"></span>, <span id="agree-c2"></span> and <span id="agree-c3"></span>).</p>
+    <p><strong>Technology.</strong> In a separate session, a language model assesses every task against 36 technology families in four classes (robotics, dedicated equipment,
+      deterministic software, AI) and records whether a family can perform it in full or a major part of it. For every task no technology can perform in full, it names the main remaining constraint.</p>
+    <p><strong>Prompts.</strong> Both prompts, with only internal revision labels removed, are on the <a href="methods.html">Methods</a> page and in <code>prompts/</code> of the download.</p>
+  </div>
+
+  <h2>License, attribution, citation</h2>
+  <div class="prose small">
+    <p>Data: CC BY 4.0. Code: MIT.</p>
+    <p>This site includes information from the O*NET 30.2 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0
+      license. O*NET® is a trademark of USDOL/ETA. We have modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.</p>
+    <p>Occupation panels are aggregates computed from IPUMS USA. The microdata are not redistributed. Source: <span id="ipums"></span></p>
+    <p>Please cite the paper: <span id="cite"></span></p>
+  </div>
+
+  <h2>Contact</h2>
+  <p class="small" id="contact"></p>
+</main>
+<script>
+(async () => {
+  const meta = await PA.init();
+  if (!meta) return;
+  // meta.agreement lists Claude Opus 5.5, GPT-6.2 Sol and GPT-6 Astra in that order (build.py MODELS).
+  [0, 1, 2].forEach((i) => { document.getElementById(`agree-c${i + 1}`).textContent = meta.agreement.coreness[i].toFixed(2); });
+  const DESC = {
+    "data/tasks/coreness_tasks.csv": "Every task ranked within its occupation, with the model's reason and O*NET ratings",
+    "data/tasks/technology_tasks.csv": "Which technologies can perform each task, families, constraints, model reasoning",
+    "data/exposure/onet_occupation_exposure.csv": "Core, peripheral, average exposure by O*NET occupation, five technology groups",
+    "data/exposure/census_occupation_exposure.csv": "The same for the 306 Census occupations of the regressions",
+    "data/exposure/census_exposure_other_models.csv": "Past-automation exposure with other language models",
+    "data/exposure/model_agreement.csv": "Agreement of other models with the baseline",
+    "data/technology_families.csv": "The 36 technology families: definitions, dates, where they land",
+    "data/crosswalks/onet_to_occ1990dd.csv": "O*NET to Census occupation crosswalk",
+    "data/crosswalks/onet_oews_weights.csv": "OEWS wage-bill weights",
+    "data/panel/occupation_panel.csv": "Census occupations, 1980 and 2017–19: wages, percentiles, employment, controls",
+    "data/panel/occupation_group_panel.csv": "The same by gender × college cells",
+    "data/full_automation_occupations.csv": "The 20 occupations where a sizable share of jobs were fully automated, with workers directly displaced by automation technologies that did not use their skills or input (Table 3)",
+    "analysis/": "Stata and Python code that reproduces the tables and figures of the paper's main text, with its output",
+    "codebook.csv": "Every column of every file",
+    "prompts/coreness_prompt.md": "The coreness prompt",
+    "prompts/technology_prompt.md": "The technology prompt",
+  };
+  const size = (b) => b > 1e6 ? (b / 1e6).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1e3)) + " KB";
+  const t = document.getElementById("files");
+  for (const f of meta.files) {
+    const tr = document.createElement("tr");
+    // Files download on click (named as in the release); the analysis/ folder opens its README.
+    const isDir = f.path === "analysis/";
+    const a = PA.el("a", isDir ? { href: "downloads/analysis/README.md" }
+                               : { href: "downloads/" + f.path, download: f.path.split("/").pop() }, f.path);
+    const td = PA.el("td"); td.appendChild(a); tr.appendChild(td);
+    tr.appendChild(PA.el("td", { class: "num" }, f.rows == null ? "–" : f.rows.toLocaleString("en-US")));
+    tr.appendChild(PA.el("td", { class: "num" }, f.columns == null ? "–" : String(f.columns)));
+    tr.appendChild(PA.el("td", { class: "num" }, size(f.bytes)));
+    tr.appendChild(PA.el("td", {}, DESC[f.path] || ""));
+    t.appendChild(tr);
+  }
+  const zip = document.getElementById("zip");
+  zip.href = `downloads/partial-automation-data-${meta.version}.zip`;
+  zip.download = `partial-automation-data-${meta.version}.zip`;
+  document.getElementById("zip-size").textContent = `Version ${meta.version}, built ${meta.built}`;
+  document.getElementById("ipums").textContent = meta.ipums;
+  const cite = document.getElementById("cite");
+  cite.textContent = meta.citation + " ";
+  if (meta.paper_url) cite.appendChild(PA.el("a", { href: meta.paper_url }, meta.paper_url));
+  const ct = document.getElementById("contact");
+  meta.contact.forEach((c, i) => {
+    if (i) ct.appendChild(document.createElement("br"));
+    ct.append(`${c.name} (${c.affiliation}), `);
+    ct.appendChild(PA.el("a", { href: "mailto:" + c.email }, c.email));
+  });
+  const cb = document.getElementById("cb"), q = document.getElementById("cb-q");
+  function render() {
+    const s = q.value.toLowerCase();
+    cb.replaceChildren();
+    const hr = document.createElement("tr");
+    for (const h of ["File", "Column", "Description"]) hr.appendChild(PA.el("th", {}, h));
+    cb.appendChild(hr);
+    for (const r of meta.codebook.filter((r) => !s || (r.column + " " + r.description + " " + r.file).toLowerCase().includes(s))) {
+      const tr = document.createElement("tr");
+      tr.appendChild(PA.el("td", { class: "small" }, r.file.replace("data/", "")));
+      tr.appendChild(PA.el("td", { class: "mono small" }, r.column));
+      tr.appendChild(PA.el("td", {}, r.description));
+      cb.appendChild(tr);
+    }
+  }
+  q.addEventListener("input", render); render();
+  document.getElementById("cb-summary").textContent = `Show all ${meta.codebook.length} columns, with a filter`;
+})();
+</script>
+</body>
+</html>

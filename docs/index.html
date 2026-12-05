@@ -3,53 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Partial Automation · Fan and Restrepo</title>
-<meta name="description" content="A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All? Tianyu Fan and Pascual Restrepo. Website coming soon.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Partial Automation</title>
+<meta name="description" content="Will AI commoditize your job, or make it winner-take-all? It depends on which part of the job AI can do. Look up any job.">
+<!-- shared head: written by build.py -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/vendor/fonts/Geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://partialautomation.org/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All?">
-<meta property="og:description" content="Tianyu Fan and Pascual Restrepo. Website coming soon.">
+<meta property="og:site_name" content="Partial Automation">
+<meta property="og:title" content="Partial Automation">
+<meta property="og:description" content="Will AI commoditize your job, or make it winner-take-all? It depends on which part of the job AI can do. Look up any job.">
 <meta property="og:url" content="https://partialautomation.org/">
-<meta property="og:image" content="https://partialautomation.org/social.png">
+<meta property="og:image" content="https://partialautomation.org/assets/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Will jobs be commoditized or winner-take-all? Core automation levels pay out; peripheral automation spreads it.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/Geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-  /* Same typeface (Geist) and colors as the site (SIL Open Font License; see fonts/). */
-  @font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap;
-    src: url("fonts/Geist-latin-variable.woff2") format("woff2"); }
-  :root { --bg: #ffffff; --ink: #111315; --ink-2: #43484e; --rule: #e2e4e8;
-    --core: #43649b; --peri: #dd8452; --on-core: #fff; --on-peri: #111315; color-scheme: light; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #15191e; --ink: #f5f1e8; --ink-2: #d3d7d8; --rule: #414950;
-      --core: #aec0db; --peri: #e19367; --on-core: #15191e; --on-peri: #15191e; color-scheme: dark; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; background: var(--bg); color: var(--ink);
-    font: 17px/1.55 "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { width: 100%; max-width: 860px; margin: 0 auto; padding: 48px 16px; }
-  .eyebrow { margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); font-weight: 500; }
-  h1 { font-weight: 500; font-size: clamp(30px, 5.6vw, 52px);
-    line-height: 1.08; letter-spacing: -0.035em; margin: 14px 0 0; text-wrap: balance; }
-  .authors { margin: 18px 0 0; color: var(--ink-2); }
-  .lede { margin: 28px 0 0; max-width: 60ch; }
-  .rg { display: inline-block; font-size: 14px; font-weight: 600; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
-  .rg.core { background: var(--core); color: var(--on-core); } .rg.peri { background: var(--peri); color: var(--on-peri); }
-  .pair { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
-  .soon { margin: 32px 0 0; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 15px; }
-  a { color: var(--ink); text-underline-offset: 3px; }
-</style>
+<!-- /shared head -->
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/vendor/d3/d3.min.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/model.js"></script>
 </head>
 <body>
 <main>
-  <p class="eyebrow">A Theory of Partial Automation</p>
-  <h1>Will jobs be commoditized or winner-take-all?</h1>
-  <p class="authors">Tianyu Fan (Princeton) and Pascual Restrepo (Yale)</p>
-  <p class="lede">When technology takes over part of a job, who gains depends on which part.</p>
-  <p class="pair"><span class="rg core">Core → commoditization</span> <span class="rg peri">Periphery → winner-take-all</span></p>
-  <p class="soon">The paper, an interactive map of jobs, and the data are coming soon.<br>
-    Contact: <a href="mailto:tianyu.fan@princeton.edu">Tianyu Fan</a> and <a href="mailto:pascual.restrepo@yale.edu">Pascual Restrepo</a></p>
+  <section class="hero" id="story">
+    <p class="kicker">Tianyu Fan and Pascual Restrepo · A Theory of Partial Automation (2026)</p>
+    <h1>Will AI commoditize your job, or make it winner-take-all?</h1>
+    <p class="lede" style="max-width:none">It depends on which part of the job AI can do.
+      <span class="rgs"><span class="rg core">Core → commoditization</span> <span class="rg peri">Periphery → winner-take-all</span></span></p>
+    <p class="btnrow" style="margin:14px 0 0;display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary" href="watch.html">▶ Watch the idea in 90 seconds</a> <a class="btn" href="#find">Find your job</a></p>
+    <div class="story" aria-live="polite">
+      <div class="nav-row">
+        <button class="btn" id="back" type="button">Back</button>
+        <button class="btn strong" id="next" type="button">Next</button>
+        <p class="step-n" id="step-n"></p>
+        <div class="dots" id="dots"></div>
+      </div>
+      <div id="story-body">
+      <p class="step-t" id="step-t"></p>
+      <p class="who">A technical writer’s 15 tasks</p>
+      <div id="stage"></div>
+      <p class="cap" id="cap"></p>
+      <p class="disclaimer hidden" id="story-note">Pay charts show what happened from 1980 to 2019 where earlier automation reached a job’s core or its periphery: the paper’s estimates, from the lowest to the highest paid, relative to other jobs. Not a forecast for any one worker.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="find">
+    <h2>Every job, on one map</h2>
+    <p class="prose">Each bubble is a job, sized by its workers. Similar jobs sit together. Click one, or search for yours.</p>
+    <div class="controls" style="margin-top:14px"><div id="picker" data-placeholder="Find your job: teacher, nurse, lawyer…"></div></div>
+    <div class="controls">
+      <span><span class="ctl-label">Technology</span><span id="seg-tech"></span></span>
+      <span><span class="ctl-label">Color by</span><span id="seg-show"></span></span>
+    </div>
+    <p class="small" id="readout" style="margin:0 0 12px"></p>
+    <div class="mapgrid">
+      <div class="card mapcard">
+        <div class="legend" id="legend" style="margin-bottom:6px"></div>
+        <div id="map" data-sync="off" data-select="27-3042.00"></div>
+        <p class="small muted" style="margin:6px 0 0">All 923 jobs are on the map. Zoom with the buttons, a pinch, or Ctrl + scroll, then drag to move.</p>
+      </div>
+      <aside class="card" id="panel" aria-live="polite"></aside>
+    </div>
+    <p class="btnrow" style="margin-top:14px"><a class="btn" href="jobs.html">See all 923 jobs as a list</a> <a class="btn" href="map.html">Open the map on its own page</a></p>
+  </section>
+
+  <section class="band">
+    <h2>For researchers</h2>
+    <p class="prose">The evidence from 1980–2019, the model, the measures for 18,796 tasks, the prompts, and the data.</p>
+    <p class="btnrow" style="margin:18px 0 0"><a class="btn" href="evidence.html">Evidence</a> <a class="btn" href="theory.html">Theory</a> <a class="btn" href="data.html">Data and methods</a></p>
+  </section>
 </main>
+<script src="assets/index.js"></script>
+<script src="assets/map.js"></script>
 </body>
 </html>

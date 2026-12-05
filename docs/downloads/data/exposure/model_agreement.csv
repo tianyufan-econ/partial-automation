@@ -1,0 +1,8 @@
+measure,panel,model,agreement,agreement_definition
+,,Claude Fable 5.2 (baseline),,
+coreness,A,Claude Opus 5.5,0.9669762641898865,median within-occupation Spearman correlation of coreness ranks with the baseline
+coreness,A,GPT-6.2 Sol,0.9399332591768631,median within-occupation Spearman correlation of coreness ranks with the baseline
+coreness,A,GPT-6 Astra,0.9394883203559511,median within-occupation Spearman correlation of coreness ranks with the baseline
+technology,B,Claude Opus 5.5,0.941476909980847,"share of the 18,796 tasks with the same past-automation flag as the baseline"
+technology,B,GPT-6.2 Sol,0.8664077463290062,"share of the 18,796 tasks with the same past-automation flag as the baseline"
+technology,B,GPT-6 Astra,0.888593317727176,"share of the 18,796 tasks with the same past-automation flag as the baseline"

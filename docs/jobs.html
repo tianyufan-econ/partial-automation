@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Your Job · Partial Automation</title>
+<meta name="description" content="923 jobs, each drawn as a row of tasks from core to periphery, showing what AI and earlier automation can do.">
+<!-- shared head: written by build.py -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/vendor/fonts/Geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://partialautomation.org/jobs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Partial Automation">
+<meta property="og:title" content="Find Your Job · Partial Automation">
+<meta property="og:description" content="923 jobs, each drawn as a row of tasks from core to periphery, showing what AI and earlier automation can do.">
+<meta property="og:url" content="https://partialautomation.org/jobs.html">
+<meta property="og:image" content="https://partialautomation.org/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Will jobs be commoditized or winner-take-all? Core automation levels pay out; peripheral automation spreads it.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /shared head -->
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/vendor/d3/d3.min.js"></script>
+<script src="assets/common.js"></script>
+</head>
+<body>
+<main>
+  <h1>Find your job</h1>
+  <p class="lede">Each job is a row of squares, one per task, from its core on the left to its periphery on the right. Colored squares are tasks the technology can do.
+    <span class="rgs"><span class="rg core">Core → commoditization</span> <span class="rg peri">Periphery → winner-take-all</span></span></p>
+
+  <div class="controls" style="margin-top:18px">
+    <input type="search" id="q" placeholder="Type a job: teacher, nurse, lawyer…" aria-label="Search jobs" style="width:min(380px,100%);font-size: 18px;padding:10px 12px">
+    <div id="seg-lens"></div>
+  </div>
+  <div class="controls">
+    <label class="small">Show <select id="verdict" aria-label="Filter by verdict"></select></label>
+    <label class="small">Field <select id="group" aria-label="Filter by field"></select></label>
+    <label class="small">Sort by <select id="sort" aria-label="Sort"></select></label>
+  </div>
+  <div class="legend">
+    <span class="key"><span class="sw" style="background:var(--core)"></span>Can do it, at the core → commoditization</span>
+    <span class="key"><span class="sw" style="background:var(--peri)"></span>Can do it, at the periphery → winner-take-all</span>
+    <span class="key"><span class="sw" style="box-shadow:inset 0 0 0 1px var(--axis)"></span>Can’t do it yet</span>
+    <span class="muted">Each square is one task; “can do it” means in full or a major part.</span>
+  </div>
+  <p class="small" id="lens-note" style="margin-top:10px"></p>
+  <p class="small" id="count" style="margin-top:4px"></p>
+  <p class="small" id="few-line" style="margin-top:4px"></p>
+  <p class="small" style="margin-top:4px"><a id="map-link" href="map.html">See all jobs on the map, under the same technology</a></p>
+  <div class="wall" id="wall"></div>
+  <p class="btnrow" style="margin-top:22px"><button class="btn" id="more" type="button">Show more</button></p>
+</main>
+<script src="assets/jobs.js"></script>
+</body>
+</html>

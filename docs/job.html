@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job · Partial Automation</title>
+<meta name="description" content="Which tasks of this job AI and earlier automation can do, from the core of the job to its periphery.">
+<!-- shared head: written by build.py -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/vendor/fonts/Geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://partialautomation.org/job.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Partial Automation">
+<meta property="og:title" content="Job · Partial Automation">
+<meta property="og:description" content="Which tasks of this job AI and earlier automation can do, from the core of the job to its periphery.">
+<meta property="og:url" content="https://partialautomation.org/job.html">
+<meta property="og:image" content="https://partialautomation.org/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Will jobs be commoditized or winner-take-all? Core automation levels pay out; peripheral automation spreads it.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /shared head -->
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/vendor/d3/d3.min.js"></script>
+<script src="assets/common.js"></script>
+</head>
+<body>
+<main>
+  <div class="findbar" style="margin-top:0"><div id="picker"></div><a class="btn" href="jobs.html">All jobs</a></div>
+
+  <section id="card" class="hidden jobhead" style="margin-top:22px">
+    <p class="meta" id="meta"></p>
+    <h1 id="jtitle"></h1>
+    <div class="controls" style="margin:10px 0 0"><span class="ctl-label">Technology</span><span id="seg-tech"></span></div>
+    <p class="jverdict" id="verdict"></p>
+
+    <div class="lensrow">
+      <div class="lab">AI<small id="n-ai"></small></div><div id="strip-ai"></div>
+      <div class="lab">Prospective AI<small id="n-aip"></small></div><div id="strip-aip"></div>
+      <div class="lab">Earlier automation<small id="n-past"></small></div><div id="strip-past"></div>
+      <div></div><div class="strip-ends"><span class="c">Core (skill matters most) → commoditization</span><span class="p">Periphery (skill matters least) → winner-take-all</span></div>
+    </div>
+
+    <p class="small muted" style="margin:6px 0 0">A filled square is a task the technology can do, in full or a major part. “Of the work” weights each task by O*NET’s time and importance ratings.</p>
+    <div class="verdicts" id="theory"></div>
+    <p class="disclaimer">What technology can do today, and the regime the paper’s theory predicts for jobs like this. Prospective AI adds the tasks AI cannot yet do mainly because it is not yet good enough. Not a forecast for any one worker.</p>
+    <p class="btnrow" style="margin-top:14px"><button class="btn" id="share" type="button">Copy link</button> <a class="btn" id="compare" href="jobs.html">Compare with other jobs</a> <a class="btn" id="map-btn" href="map.html">See it on the map</a></p>
+
+    <h2 id="tasks-h" style="margin-top:40px"></h2>
+    <p class="small">Click a task for the reasoning behind its rank and its classification.</p>
+    <div class="matrix" id="matrix"></div>
+
+    <details class="more" id="more">
+      <summary>For researchers: the numbers behind this job</summary>
+      <div class="table-wrap" style="margin-top:10px"><table class="data" id="numbers"></table></div>
+      <p class="note" id="scarce" style="margin-top:10px"></p>
+      <p class="note">Core exposure is 2 × Σ w·d·c / Σ w and peripheral exposure 2 × Σ w·d·(1 − c) / Σ w, with task weight w, coreness c, and d = 1 if the technology can perform the task.
+        The headline says commoditization (core) or winner-take-all (periphery) when the two differ by more than a fifth of their sum, both forces otherwise, and “too few tasks to call” when fewer than two tasks or under 5% of its weighted tasks are exposed.
+        <span class="linkrow" style="margin-top:6px"><a href="methods.html">Methods</a> <a href="data.html">Data</a> <a id="map-link" href="map.html">See it on the map</a></span></p>
+    </details>
+  </section>
+</main>
+<script src="assets/job.js"></script>
+</body>
+</html>

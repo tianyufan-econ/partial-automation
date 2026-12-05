@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Occupations · Partial Automation</title>
+<meta name="description" content="Core and peripheral exposure of all 923 O*NET occupations to past automation and AI.">
+<!-- shared head: written by build.py -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/vendor/fonts/Geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://partialautomation.org/landscape.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Partial Automation">
+<meta property="og:title" content="All Occupations · Partial Automation">
+<meta property="og:description" content="Core and peripheral exposure of all 923 O*NET occupations to past automation and AI.">
+<meta property="og:url" content="https://partialautomation.org/landscape.html">
+<meta property="og:image" content="https://partialautomation.org/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Will jobs be commoditized or winner-take-all? Core automation levels pay out; peripheral automation spreads it.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /shared head -->
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/vendor/d3/d3.min.js"></script>
+<script src="assets/common.js"></script>
+</head>
+<body>
+<main>
+  <h1>Core or periphery, across the economy</h1>
+  <p class="lede">Each disc is an occupation, sized by employment. Below the diagonal a technology reaches the job’s core; above it, the periphery.
+    <a href="map.html">See the same jobs on the map.</a></p>
+
+  <div class="controls">
+    <span class="ctl-label">Technology</span><div id="seg-tech"></div>
+  </div>
+  <div class="controls"><div id="picker"></div></div>
+
+  <div class="stats" id="shares" style="margin-bottom:12px"></div>
+  <div class="card">
+    <p class="chart-title" id="chart-title"></p>
+    <p class="chart-sub" id="chart-sub"></p>
+    <div class="legend" style="margin-bottom:6px">
+      <span class="key"><span class="sw dot" style="background:var(--core)"></span>More core than peripheral exposure → commoditization</span>
+      <span class="key"><span class="sw dot" style="background:var(--peri)"></span>More peripheral than core → winner-take-all</span>
+      <span class="key"><span class="sw dot" style="background:var(--track);box-shadow:inset 0 0 0 1px var(--axis)"></span>No task exposed</span>
+      <span class="muted">Stronger color: bigger gap. Click a disc to open the job.</span>
+    </div>
+    <div id="chart" style="position:relative"></div>
+  </div>
+
+  <h2>From past automation to AI</h2>
+  <p class="prose">Tilt is core minus peripheral exposure. Upper left: winner-take-all under past automation, commoditization under AI.</p>
+  <div class="controls"><span class="ctl-label">AI measure</span><div id="seg-ai"></div></div>
+  <div class="card"><div id="shift" style="position:relative"></div></div>
+  <p class="note" style="margin-top:8px">Occupations with no exposed task under either technology sit at the origin. Disc area is proportional to May 2025 OEWS employment.</p>
+</main>
+<script src="assets/landscape.js"></script>
+</body>
+</html>

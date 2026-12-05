@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Map of Jobs · Partial Automation</title>
+<meta name="description" content="Every occupation as a bubble: where AI, prospective AI, and earlier automation reach the core or the periphery of the job.">
+<!-- shared head: written by build.py -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/vendor/fonts/Geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://partialautomation.org/map.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Partial Automation">
+<meta property="og:title" content="The Map of Jobs · Partial Automation">
+<meta property="og:description" content="Every occupation as a bubble: where AI, prospective AI, and earlier automation reach the core or the periphery of the job.">
+<meta property="og:url" content="https://partialautomation.org/map.html">
+<meta property="og:image" content="https://partialautomation.org/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Will jobs be commoditized or winner-take-all? Core automation levels pay out; peripheral automation spreads it.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /shared head -->
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/vendor/d3/d3.min.js"></script>
+<script src="assets/common.js"></script>
+<style>
+  /* Phones: the legend repeats the two regimes, so the map sits higher. */
+  @media (max-width: 640px) { .lede .rg { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Every job, on one map</h1>
+  <p class="lede" style="max-width:none">Each bubble is a job, sized by its workers. Similar jobs sit together. Click one.
+    <span class="rgs"><span class="rg core">Core → commoditization</span> <span class="rg peri">Periphery → winner-take-all</span></span></p>
+
+  <div class="controls" style="margin-top:16px"><div id="picker"></div></div>
+  <div class="controls">
+    <span><span class="ctl-label">Technology</span><span id="seg-tech"></span></span>
+    <span><span class="ctl-label">Color by</span><span id="seg-show"></span></span>
+  </div>
+  <p class="small" id="readout" style="margin:0 0 12px"></p>
+
+  <div class="mapgrid">
+    <div class="card mapcard">
+      <div class="legend" id="legend" style="margin-bottom:6px"></div>
+      <div id="map"></div>
+      <p class="small muted" style="margin:6px 0 0">All 923 jobs are on the map. Zoom with the buttons, a pinch, or Ctrl + scroll, then drag to move.</p>
+    </div>
+    <aside class="card" id="panel" aria-live="polite"></aside>
+  </div>
+
+  <p class="note" style="margin-top:14px">The layout is the one in the paper’s figures: jobs with similar O*NET work activities, skills, abilities, and knowledge sit close together, and the names in italics mark major occupational groups.
+    Bubble area is proportional to May 2025 OEWS employment.
+    Core and peripheral exposure split the share of a job’s work the technology can do by where those tasks sit, so the two average to that share;
+    either can exceed 1 when the tasks at that end carry most of the job’s weight. The map and the scatter use the same colors: strength grows with the gap between the two, full at 0.6. <a href="methods.html">Methods</a>, <a href="landscape.html">Core against peripheral exposure, as a scatter</a></p>
+</main>
+<script src="assets/map.js"></script>
+</body>
+</html>
