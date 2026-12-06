@@ -1,45 +1,33 @@
 [
  {
-  "path": "data/tasks/coreness_tasks.csv",
+  "path": "measure/onet_tasks.csv",
   "rows": 18796,
-  "columns": 26,
-  "bytes": 12328486
+  "columns": 8,
+  "bytes": 3443571
  },
  {
-  "path": "data/tasks/technology_tasks.csv",
+  "path": "measure/task_measures.csv",
   "rows": 18796,
-  "columns": 23,
-  "bytes": 6758463
+  "columns": 12,
+  "bytes": 974456
  },
  {
-  "path": "data/exposure/onet_occupation_exposure.csv",
-  "rows": 923,
-  "columns": 21,
-  "bytes": 302382
- },
- {
-  "path": "data/exposure/census_occupation_exposure.csv",
-  "rows": 306,
-  "columns": 19,
-  "bytes": 105901
- },
- {
-  "path": "data/exposure/census_exposure_other_models.csv",
-  "rows": 3060,
+  "path": "measure/full_automation.csv",
+  "rows": 137,
   "columns": 6,
-  "bytes": 254612
+  "bytes": 15636
  },
  {
-  "path": "data/exposure/model_agreement.csv",
-  "rows": 7,
-  "columns": 5,
-  "bytes": 830
+  "path": "data/panel/occ_level.csv",
+  "rows": 306,
+  "columns": 113,
+  "bytes": 655788
  },
  {
-  "path": "data/technology_families.csv",
-  "rows": 36,
-  "columns": 11,
-  "bytes": 9173
+  "path": "data/panel/occ_group.csv",
+  "rows": 1223,
+  "columns": 45,
+  "bytes": 1004113
  },
  {
   "path": "data/crosswalks/onet_to_occ1990dd.csv",
@@ -54,45 +42,51 @@
   "bytes": 23047
  },
  {
-  "path": "data/panel/occupation_panel.csv",
+  "path": "data/exposure/onet_occupation_exposure.csv",
+  "rows": 923,
+  "columns": 21,
+  "bytes": 302523
+ },
+ {
+  "path": "data/exposure/census_occupation_exposure.csv",
   "rows": 306,
-  "columns": 129,
-  "bytes": 746623
+  "columns": 19,
+  "bytes": 106042
  },
  {
-  "path": "data/panel/occupation_group_panel.csv",
-  "rows": 1223,
-  "columns": 50,
-  "bytes": 1026196
- },
- {
-  "path": "data/full_automation_occupations.csv",
-  "rows": 20,
-  "columns": 4,
-  "bytes": 2511
+  "path": "data/technology_families.csv",
+  "rows": 36,
+  "columns": 11,
+  "bytes": 9173
  },
  {
   "path": "codebook.csv",
-  "rows": 340,
+  "rows": 281,
   "columns": 7,
-  "bytes": 48614
+  "bytes": 38432
  },
  {
   "path": "analysis/",
   "rows": null,
   "columns": null,
-  "bytes": 3127725
+  "bytes": 3122804
  },
  {
-  "path": "prompts/coreness_prompt.md",
+  "path": "measure/prompts/coreness_prompt.md",
   "rows": null,
   "columns": null,
   "bytes": 21111
  },
  {
-  "path": "prompts/technology_prompt.md",
+  "path": "measure/prompts/technology_prompt.md",
   "rows": null,
   "columns": null,
   "bytes": 66836
+ },
+ {
+  "path": "measure/prompts/full_automation_screen.md",
+  "rows": null,
+  "columns": null,
+  "bytes": 6124
  }
 ]

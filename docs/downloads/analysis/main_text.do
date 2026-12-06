@@ -3,8 +3,9 @@
 *  Fan and Restrepo, "A Theory of Partial Automation"
 *
 *  Run from this folder (analysis/):    stata -b do main_text.do
-*  Reads   ../data/panel/occupation_panel.csv        (306 Census occupations)
-*          ../data/panel/occupation_group_panel.csv  (occupation x gender x college cells)
+*  Reads   ../data/panel/occ_level.csv          (306 Census occupations)
+*          ../data/panel/occ_group.csv          (occupation x gender x college cells)
+*          ../measure/full_automation.csv       (the full-automation coding of Table 3)
 *  Writes  output/estimates/outcomes.csv                    Table 2
 *          output/estimates/outcomes_full_replacement.csv   Table 3
 *          output/estimates/wage_profiles.csv               Figures 13 and 14
@@ -46,32 +47,35 @@ program define num, rclass
     return local s = strtrim(string(`x', "%9.3f"))
 end
 
-* The data, with every number at full precision.
-import delimited using ../data/panel/occupation_panel.csv, clear asdouble varnames(1) encoding(utf-8)
-assert _N == 306
-tempfile occ
-save `occ'
-import delimited using ../data/panel/occupation_group_panel.csv, clear asdouble varnames(1) encoding(utf-8)
-encode mgroup, gen(mg)
-tempfile grp
-save `grp'
-
-* The 20 fully automated occupations of Table 3 are flagged in both panels (full_replacement);
-* check them against the list.
-preserve
-import delimited using ../data/full_automation_occupations.csv, clear varnames(1) encoding(utf-8)
+* The 20 fully automated occupations of Table 3: coded DIRECT DISPLACEMENT in both passes.
+import delimited using ../measure/full_automation.csv, clear varnames(1) encoding(utf-8)
+assert _N == 137
+keep if decision_pass1 == "DIRECT DISPLACEMENT" & decision_pass2 == "DIRECT DISPLACEMENT"
 assert _N == 20
 keep occ1990dd_18
+gen byte full_replacement = 1
 tempfile frlist
 save `frlist'
-use `occ', clear
-merge 1:1 occ1990dd_18 using `frlist', assert(master match)
-assert full_replacement == (_merge == 3)
+
+* The data, with every number at full precision, and the indicator full_replacement.
+import delimited using ../data/panel/occ_level.csv, clear asdouble varnames(1) encoding(utf-8)
+assert _N == 306
+merge 1:1 occ1990dd_18 using `frlist', assert(master match) nogenerate
+replace full_replacement = 0 if missing(full_replacement)
+quietly count if full_replacement
+assert r(N) == 20
 quietly summarize ipums_pop_1980
 local tot = r(sum)
 quietly summarize ipums_pop_1980 if full_replacement
 display "Fully automated occupations: 20, " %4.1f 100 * r(sum) / `tot' "% of 1980 wage earners"
-restore
+tempfile occ
+save `occ'
+import delimited using ../data/panel/occ_group.csv, clear asdouble varnames(1) encoding(utf-8)
+merge m:1 occ1990dd_18 using `frlist', assert(master match) nogenerate
+replace full_replacement = 0 if missing(full_replacement)
+encode mgroup, gen(mg)
+tempfile grp
+save `grp'
 
 *=============================================================================*
 *  Table 2: change in the variance of log wages (occupations; cells), the log mean wage, the log

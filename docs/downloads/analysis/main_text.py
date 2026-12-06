@@ -3,11 +3,11 @@ from the data release. Run main_text.do first (it writes the regression estimate
 
     python3 main_text.py
 
-from this folder (analysis/). It reads ../data/ and inputs/ and writes into output/:
+from this folder (analysis/). It reads ../measure/, ../data/ and inputs/ and writes into output/:
 
     tables/table1_technologies_past.tex       Table 1: technology families of the past waves of automation
     tables/table4_technologies_ai.tex         Table 4: AI technology families
-    figures/figure08_coreness_examples.tex    Figure 8: the most and least core tasks of eight occupations (TikZ)
+    figures/figure08_coreness_examples.tex    Figure 8: the most and least core tasks of eight occupations (tcolorbox)
     figures/figure09_occupation_map.pdf       Figure 9: exposure to robotics and equipment, and to software
     figures/figure10_...core_periph.pdf       Figure 10: their core and peripheral exposure
     figures/figure11a/b_core_periph_*.pdf     Figure 11: core against peripheral exposure, past waves
@@ -27,7 +27,8 @@ w_j(x) = task_time x task_value. With d_j(x) = 1 if the technology can perform t
     core C_j = 2 sum_x w d c / sum_x w,   peripheral P_j = 2 sum_x w d (1 - c) / sum_x w,
 so (C_j + P_j) / 2 is the weighted share of exposed tasks. A task is exposed to robotics and equipment if has_rob
 or has_equip, to software if has_soft, to current AI if has_ai, and to prospective AI if prospective_ai. The
-script rebuilds every exposure from the task files and checks it against exposure/onet_occupation_exposure.csv.
+script rebuilds every exposure from the task files (measure/onet_tasks.csv, measure/task_measures.csv) and checks
+it against data/exposure/onet_occupation_exposure.csv.
 
 The occupation maps place each O*NET occupation as a disc whose area is proportional to its employment, so that
 occupations doing similar work sit close together (UMAP on the occupations' O*NET ratings of work activities,
@@ -154,31 +155,48 @@ def _fig_save(fig, fig_dir: Path, name: str, sources: list[str], tight: bool = T
 # Inputs
 # =====================================================================================================
 _FIG_SRC_FAMILIES = "technology_families.csv"
-_FIG_SRC_CORENESS = "tasks/coreness_tasks.csv"
-_FIG_SRC_TECH = "tasks/technology_tasks.csv"
+_FIG_SRC_TASKS = "../measure/onet_tasks.csv"          # relative to data/: the task list and the task weights
+_FIG_SRC_MEASURES = "../measure/task_measures.csv"    # the model's coreness and technology flags
 _FIG_SRC_ONET = "exposure/onet_occupation_exposure.csv"
+_FIG_SOURCES = ["measure/onet_tasks.csv", "measure/task_measures.csv", "data/" + _FIG_SRC_ONET]   # figure metadata
+# Public names of the technology groups in onet_occupation_exposure.csv; this script uses the short keys.
+_FIG_GROUP_NAMES = {"robeq": "robotics_equipment", "soft": "software", "past": "past_automation",
+                    "ai": "current_ai", "aip": "prospective_ai"}
 
-# The five task-level exposure measures: short name -> technology flag of technology_tasks.csv.
+
+def _fig_read_onet(data_dir: Path) -> pd.DataFrame:
+    """The release's occupation exposure file, with its group names shortened to this script's keys."""
+    rel = pd.read_csv(data_dir / _FIG_SRC_ONET, dtype={"onet_soc_code": str})
+    short = {v: k for k, v in _FIG_GROUP_NAMES.items()}
+    return rel.rename(columns=lambda c: next((f"{p}_{short[g]}" for p in ("core", "peri", "avg") for g in short
+                                              if c == f"{p}_{g}"), c))
+
+
+def _fig_read_tasks(data_dir: Path, cols: list[str]) -> pd.DataFrame:
+    """The two task files, merged on (onet_soc_code, task_number); cols from either."""
+    key = ["onet_soc_code", "task_number"]
+    dt = {"onet_soc_code": str, "task_number": str}
+    a = pd.read_csv(data_dir / _FIG_SRC_TASKS, dtype=dt)
+    b = pd.read_csv(data_dir / _FIG_SRC_MEASURES, dtype=dt)
+    t = a.merge(b, on=key, how="inner", validate="one_to_one")
+    assert len(t) == len(a) == len(b) == 18796, "task files do not match"
+    return t[key + [c for c in cols if c not in key]]
+
+# The five task-level exposure measures: short name -> technology flag of measure/task_measures.csv.
 _FIG_MEASURES = {"robeq": "has_rob_equip", "soft": "has_soft", "past": "has_any_automation",
                  "ai": "has_ai", "aip": "prospective_ai"}
 
 
 def _fig_task_frame(data_dir: Path) -> pd.DataFrame:
     """One row per O*NET task: coreness, task weight and technology flags, with consistency checks."""
-    core = pd.read_csv(data_dir / _FIG_SRC_CORENESS, dtype={"onet_soc_code": str, "task_number": str},
-                       usecols=["onet_soc_code", "job_title", "task_number", "n_tasks", "coreness_rank",
-                                "coreness", "task_time", "task_value", "task_weight"])
-    flags = ["has_rob", "has_equip", "has_soft", "has_any_automation", "has_ai", "prospective_ai",
-             "tier2_families"]
-    tech = pd.read_csv(data_dir / _FIG_SRC_TECH, dtype={"onet_soc_code": str, "task_number": str},
-                       usecols=["onet_soc_code", "task_number"] + flags)
-    t = core.merge(tech, on=["onet_soc_code", "task_number"], how="inner", validate="one_to_one")
-    assert len(t) == len(core) == len(tech) == 18796, "task files do not match"
+    t = _fig_read_tasks(data_dir, ["job_title", "n_tasks", "coreness_rank", "coreness", "task_time", "task_value",
+                                   "has_rob", "has_equip", "has_soft", "has_any_automation", "has_ai",
+                                   "prospective_ai", "tier2_families"])
+    t["task_weight"] = t.task_time * t.task_value
     k = t.groupby("onet_soc_code").task_number.transform("size")
     assert (t.n_tasks == k).all(), "n_tasks is not the task count"
     gap = np.abs(t.coreness - (k - t.coreness_rank) / (k - 1)).max()
     assert gap < 1e-9, f"coreness is not (K - rank)/(K - 1): {gap}"
-    assert np.allclose(t.task_weight, t.task_time * t.task_value, rtol=1e-12, atol=0)
     pooled = (t.has_rob == 1) | (t.has_equip == 1) | (t.has_soft == 1)
     assert ((t.has_any_automation == 1) == pooled).all(), "has_any_automation is not rob | equip | soft"
     t["has_rob_equip"] = ((t.has_rob == 1) | (t.has_equip == 1)).astype(int)
@@ -198,7 +216,7 @@ def _fig_onet_exposure(data_dir: Path, t: pd.DataFrame) -> pd.DataFrame:
     on = pd.DataFrame({c: g[c] / g._w for c in g.columns if c != "_w"})
     assert len(on) == 923
 
-    rel = pd.read_csv(data_dir / _FIG_SRC_ONET, dtype={"onet_soc_code": str}).set_index("onet_soc_code")
+    rel = _fig_read_onet(data_dir).set_index("onet_soc_code")
     assert set(rel.index) == set(on.index), "occupations differ between the task and occupation files"
     rel = rel.reindex(on.index)
     for m in _FIG_MEASURES:
@@ -335,7 +353,7 @@ _FIG_SHORT_LABELS = {
     ("41-2011.00", "T28"): "Stock shelves and mark prices on items",
     ("41-2011.00", "T23"): "Keep the checkout area clean and orderly",
 }
-_FIG_EXAMPLES_HEAD = (r"""% Generated by main_text.py from data/tasks/coreness_tasks.csv
+_FIG_EXAMPLES_HEAD = (r"""% Generated by main_text.py from measure/task_measures.csv
 % (the """ + FIG_BASELINE_LABEL + r""" coreness ranking); task descriptions shortened by hand (_FIG_SHORT_LABELS in main_text.py).
 """)
 _FIG_EXAMPLES_PREAMBLE = r"""\definecolor{navy}{RGB}{26,42,94}
@@ -361,8 +379,7 @@ _FIG_EXAMPLES_PREAMBLE = r"""\definecolor{navy}{RGB}{26,42,94}
 
 def make_coreness_examples(data_dir: Path, fig_dir: Path) -> None:
     """Figure 8: for eight occupations, the tasks ranked 1, 2, N-1 and N by coreness."""
-    t = pd.read_csv(data_dir / _FIG_SRC_CORENESS, dtype={"onet_soc_code": str, "task_number": str},
-                    usecols=["onet_soc_code", "task_number", "n_tasks", "coreness_rank"])
+    t = _fig_read_tasks(data_dir, ["n_tasks", "coreness_rank"])
     lines = [_FIG_EXAMPLES_HEAD + _FIG_EXAMPLES_PREAMBLE.rstrip("\n")]
     for code, occupation in _FIG_EXAMPLE_OCCUPATIONS.items():
         x = t[t.onet_soc_code == code].sort_values("coreness_rank")
@@ -500,7 +517,7 @@ def make_core_periph_scatters(on: pd.DataFrame, fig_dir: Path) -> None:
         groups = {"C>P": (c > p) & ~tie, "P>C": (p > c) & ~tie, "C=P": tie}
         print(f"{name}: " + "; ".join(f"{k} {int(s.sum())} ({100 * w[s].sum() / w.sum():.1f}% of employment)"
                                       for k, s in groups.items()))
-        _fig_save(_fig_draw_scatter(on, m), fig_dir, name, [_FIG_SRC_CORENESS, _FIG_SRC_TECH, _FIG_SRC_ONET])
+        _fig_save(_fig_draw_scatter(on, m), fig_dir, name, _FIG_SOURCES)
 
 
 # =====================================================================================================
@@ -593,7 +610,7 @@ def make_wage_exposure(on: pd.DataFrame, fig_dir: Path) -> None:
         print(f"{name}:")
         fig = _fig_draw_wage(m, d.pct.to_numpy(), d[f"core_{m}"].to_numpy(), d[f"peri_{m}"].to_numpy(),
                              d.emp.to_numpy(float))
-        _fig_save(fig, fig_dir, name, [_FIG_SRC_CORENESS, _FIG_SRC_TECH, _FIG_SRC_ONET])
+        _fig_save(fig, fig_dir, name, _FIG_SOURCES)
 
 
 # =====================================================================================================
@@ -778,7 +795,7 @@ def _map_rc() -> dict:
 
 
 # --- figures and panels ------------------------------------------------------------
-# Exposure measures: column suffix in the release exposure file -> task flags.
+# Exposure measures: short key (the release exposure file names the groups in full, see _FIG_GROUP_NAMES) -> task flags.
 MAP_MEASURES = {"robeq": ["has_rob", "has_equip"], "soft": ["has_soft"],
                 "ai": ["has_ai"], "aip": ["prospective_ai"]}
 # Figures: file name -> panels (measure, title).
@@ -920,12 +937,8 @@ def _map_exposure(data_dir: Path) -> pd.DataFrame:
     """Share, core and peripheral exposure per O*NET occupation, from the release task files."""
     key = ["onet_soc_code", "task_number"]
     flags = sorted({f for fl in MAP_MEASURES.values() for f in fl})
-    co = pd.read_csv(data_dir / "tasks" / "coreness_tasks.csv", dtype={"onet_soc_code": str},
-                     usecols=key + ["coreness", "task_time", "task_value"])
-    te = pd.read_csv(data_dir / "tasks" / "technology_tasks.csv", dtype={"onet_soc_code": str},
-                     usecols=key + flags)
-    t = co.merge(te, on=key, how="inner", validate="one_to_one")
-    assert len(t) == len(co) == len(te) and t.notna().all().all()
+    t = _fig_read_tasks(data_dir, ["coreness", "task_time", "task_value"] + flags)
+    assert t.notna().all().all()
     w = t.task_time * t.task_value
     g = t.onet_soc_code
     tot = w.groupby(g).sum()
@@ -937,8 +950,7 @@ def _map_exposure(data_dir: Path) -> pd.DataFrame:
         out[f"peri_{m}"] = 2 * (w * d * (1 - t.coreness)).groupby(g).sum() / tot
     out = out.reset_index()
     # the same as the release's occupation-level exposure file
-    rel = pd.read_csv(data_dir / "exposure" / "onet_occupation_exposure.csv",
-                      dtype={"onet_soc_code": str})
+    rel = _fig_read_onet(data_dir)
     chk = rel.merge(out, on="onet_soc_code", how="outer", suffixes=("", "_tasks"),
                     validate="one_to_one")
     for c in out.columns[1:]:
@@ -1104,7 +1116,7 @@ def _map_draw_core_periph(df: pd.DataFrame, groups: pd.DataFrame, path: Path,
 def make_maps(data_dir: Path, inputs_dir: Path, fig_dir: Path) -> None:
     """Write the four occupation maps into fig_dir.
 
-    data_dir: the release's data/ folder (tasks/, exposure/); inputs_dir: the folder with
+    data_dir: the release's data/ folder (exposure/; the task files are in ../measure/); inputs_dir: the folder with
     occupation_map_layout.csv and occupation_map_groups.csv."""
     data_dir, inputs_dir, fig_dir = Path(data_dir), Path(inputs_dir), Path(fig_dir)
     fig_dir.mkdir(parents=True, exist_ok=True)

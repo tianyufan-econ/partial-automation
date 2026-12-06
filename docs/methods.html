@@ -70,7 +70,7 @@
         <li>The model sees the occupation's title, description, up to ten job titles reported by its workers, and its task list. Nothing on coreness.</li>
         <li>For each task, it decides whether a technology deployable today can perform nearly all of it, or a substantial, explicit component, in a way that materially reduces human input.
           Assistance, speed-ups, and recommendations do not count.</li>
-        <li>If so, it names the class (robotics, dedicated equipment, deterministic software, AI) and the closest of 36 technology families.</li>
+        <li>If so, it names the class (robotics, dedicated equipment, specialized software, AI) and the closest of 36 technology families.</li>
         <li>For every task no technology can perform in full, it names the main remaining constraint: AI capability, physical presence, an accountable person, or personal contact.</li>
       </ol>
       <p class="small">A task is exposed to a class if any of its matches is in that class. Past automation = robotics, equipment, or software. Prospective AI adds to current AI the tasks
@@ -80,16 +80,16 @@
   </div>
 
   <h2>From tasks to occupations</h2>
-  <p class="prose">With task weights w (O*NET frequency, importance, and relevance: task time × importance × relevance), coreness c, and d = 1 if the technology can perform the task,
+  <p class="prose">With task weights w (O*NET frequency, importance, and relevance: task time × importance × relevance / 100), coreness c, and d = 1 if the technology can perform the task,
     core exposure is C = 2 Σ w·d·c / Σ w and peripheral exposure is P = 2 Σ w·d·(1 − c) / Σ w. Their average is the weighted share of exposed tasks.
-    Census occupations average their O*NET occupations with May 2025 OEWS wage-bill weights. <a href="data.html">Download everything →</a></p>
+    Census occupations average their O*NET occupations with May 2025 OEWS wage-bill weights (an O*NET occupation that maps to k Census occupations counts 1/k toward each). <a href="data.html">Download everything →</a></p>
 
   <h2 id="coreness-prompt">The coreness prompt</h2>
-  <p class="small"><a href="downloads/prompts/coreness_prompt.md" download>Download as Markdown</a>. The model's input fills the three bracketed fields at the end.</p>
+  <p class="small"><a href="downloads/measure/prompts/coreness_prompt.md" download>Download as Markdown</a>. The model's input fills the three bracketed fields at the end.</p>
   <div class="card prompt" id="p-core" tabindex="0" aria-label="Coreness prompt"></div>
 
   <h2 id="technology-prompt">The technology prompt</h2>
-  <p class="small"><a href="downloads/prompts/technology_prompt.md" download>Download as Markdown</a>. The input payload at the end is filled per occupation; the model returns JSON.</p>
+  <p class="small"><a href="downloads/measure/prompts/technology_prompt.md" download>Download as Markdown</a>. The input payload at the end is filled per occupation; the model returns JSON.</p>
   <div class="card prompt" id="p-tech" tabindex="0" aria-label="Technology prompt"></div>
 
   <p class="note" style="margin-top:14px">The prompts are shown as the models received them, with two kinds of edit: we removed our internal revision labels (the coreness prompt's title

@@ -1,10 +1,10 @@
 # License
 
-**Data** (everything under `data/` and `codebook.csv`): Creative Commons Attribution 4.0
+**Data** (everything under `measure/` and `data/`, `codebook.csv`, and `analysis/output/`): Creative Commons Attribution 4.0
 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/.
 Cite the paper (see `CITATION.cff`) and keep the O*NET attribution in `README.md`.
 
-**Code**: MIT License.
+**Code** (`analysis/main_text.do`, `analysis/main_text.py`): MIT License.
 
 Copyright (c) 2026 Tianyu Fan and Pascual Restrepo
 

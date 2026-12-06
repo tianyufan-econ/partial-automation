@@ -1,104 +1,233 @@
 file,column,type,non_missing,rows,example,description
-data/tasks/coreness_tasks.csv,onet_soc_code,str,18796,18796,11-1011.00,O*NET-SOC 2019 occupation code (O*NET 30.2)
-data/tasks/coreness_tasks.csv,job_title,str,18796,18796,Chief Executives,O*NET occupation title
-data/tasks/coreness_tasks.csv,task_number,str,18796,18796,T04,"Task number within the occupation, as in the O*NET task file"
-data/tasks/coreness_tasks.csv,onet_task_id,int64,18796,18796,8826,O*NET task ID
-data/tasks/coreness_tasks.csv,task_description,str,18796,18796,"Direct, plan, or implement policies, objectives, or activities of organizations ",O*NET task statement
-data/tasks/coreness_tasks.csv,n_tasks,int64,18796,18796,31,Number of O*NET tasks in the occupation (K)
-data/tasks/coreness_tasks.csv,coreness_rank,int64,18796,18796,1,"Rank of the task within its occupation, 1 = most core, K = most peripheral (language model)"
-data/tasks/coreness_tasks.csv,coreness,float64,18796,18796,1.0,"Coreness index (K - rank)/(K - 1): 1 for the most core task of the occupation, 0 for the most peripheral"
-data/tasks/coreness_tasks.csv,task_label,str,18796,18796,"Direct, plan, or implement organizational policies, objectives, or activities",Short task label written by the model
-data/tasks/coreness_tasks.csv,coreness_reason,str,18796,18796,direction-setting is where executive judgment most steeply differentiates organi,The model's one-clause reason for the task's place in the ranking
-data/tasks/coreness_tasks.csv,scarce_contribution,str,18796,18796,"formulating and directing organization-wide policies and objectives, and structu",The model's statement of what the occupation is distinctively paid to do; anchors its ranking
-data/tasks/coreness_tasks.csv,onet_task_type,str,17951,18796,Core,O*NET's own label: Core or Supplemental (importance and relevance based; not our coreness)
-data/tasks/coreness_tasks.csv,onet_rated,int64,18796,18796,1,"1 if O*NET rates the task (importance, relevance, frequency); unrated tasks take mean weights"
-data/tasks/coreness_tasks.csv,importance,float64,17951,18796,4.24,"O*NET importance rating, 1-5"
-data/tasks/coreness_tasks.csv,relevance,float64,17951,18796,97.79,O*NET relevance: percent of incumbents who perform the task
-data/tasks/coreness_tasks.csv,freq_cat1,float64,17951,18796,3.03,O*NET frequency: percent of incumbents in frequency category 1 (1 = yearly or less ... 7 = hourly or more)
-data/tasks/coreness_tasks.csv,freq_cat2,float64,17951,18796,17.33,O*NET frequency: percent of incumbents in frequency category 2 (1 = yearly or less ... 7 = hourly or more)
-data/tasks/coreness_tasks.csv,freq_cat3,float64,17951,18796,20.3,O*NET frequency: percent of incumbents in frequency category 3 (1 = yearly or less ... 7 = hourly or more)
-data/tasks/coreness_tasks.csv,freq_cat4,float64,17951,18796,18.1,O*NET frequency: percent of incumbents in frequency category 4 (1 = yearly or less ... 7 = hourly or more)
-data/tasks/coreness_tasks.csv,freq_cat5,float64,17951,18796,33.16,O*NET frequency: percent of incumbents in frequency category 5 (1 = yearly or less ... 7 = hourly or more)
-data/tasks/coreness_tasks.csv,freq_cat6,float64,17951,18796,2.01,O*NET frequency: percent of incumbents in frequency category 6 (1 = yearly or less ... 7 = hourly or more)
-data/tasks/coreness_tasks.csv,freq_cat7,float64,17951,18796,6.07,O*NET frequency: percent of incumbents in frequency category 7 (1 = yearly or less ... 7 = hourly or more)
-data/tasks/coreness_tasks.csv,frequency_mean_category,float64,17951,18796,3.9133999999999998,Mean O*NET frequency category
-data/tasks/coreness_tasks.csv,task_time,float64,18796,18796,374.9139,Times per year the task is done: (f1 + 2 f2 + 12 f3 + 52 f4 + 365 f5 + 1000 f6 + 3650 f7)/100
-data/tasks/coreness_tasks.csv,task_value,float64,18796,18796,4.146296,Importance x relevance / 100
-data/tasks/coreness_tasks.csv,task_weight,float64,18796,18796,1554.5040039144003,Task weight used in every exposure measure: task_time x task_value
-data/tasks/technology_tasks.csv,onet_soc_code,str,18796,18796,11-1011.00,O*NET-SOC 2019 occupation code (O*NET 30.2)
-data/tasks/technology_tasks.csv,job_title,str,18796,18796,Chief Executives,O*NET occupation title
-data/tasks/technology_tasks.csv,task_number,str,18796,18796,T04,"Task number within the occupation, as in the O*NET task file"
-data/tasks/technology_tasks.csv,onet_task_id,int64,18796,18796,8826,O*NET task ID
-data/tasks/technology_tasks.csv,task_description,str,18796,18796,"Direct, plan, or implement policies, objectives, or activities of organizations ",O*NET task statement
-data/tasks/technology_tasks.csv,core_action_summary,str,18796,18796,"Direct, plan, and implement organizational policies, objectives, and activities.",The model's summary of the task's core action
-data/tasks/technology_tasks.csv,has_rob,int64,18796,18796,0,"1 if a robotics family can perform the task, in full or its major component"
-data/tasks/technology_tasks.csv,has_equip,int64,18796,18796,0,1 if a dedicated-equipment family can perform the task
-data/tasks/technology_tasks.csv,has_soft,int64,18796,18796,0,1 if a deterministic-software family can perform the task
-data/tasks/technology_tasks.csv,has_ai,int64,18796,18796,0,1 if an AI family can perform the task (current AI)
-data/tasks/technology_tasks.csv,has_any_automation,int64,18796,18796,0,Past automation (non-AI): has_rob or has_equip or has_soft. Used for 1980-2020
-data/tasks/technology_tasks.csv,has_any_including_ai,int64,18796,18796,0,"1 if any technology, AI included, can perform the task"
-data/tasks/technology_tasks.csv,overall_exposure,str,18796,18796,NO,YES if any technology can perform the task
-data/tasks/technology_tasks.csv,substitution_scope,str,18796,18796,NONE,"FULL if technology can perform the whole task, MAJOR if a major component, NONE otherwise"
-data/tasks/technology_tasks.csv,full_task,int64,18796,18796,0,1 if technology can perform the whole task
-data/tasks/technology_tasks.csv,tier1_classes,str,7166,18796,SOFT,"Technology classes that can perform the task (ROB, EQUIP, SOFT, AI), separated by |"
-data/tasks/technology_tasks.csv,tier2_families,str,7166,18796,SOFT_ESTIMATING_CONFIG,"Technology families that can perform the task, separated by | (see technology_families.csv)"
-data/tasks/technology_tasks.csv,bottleneck_primary,str,16524,18796,AUTHORITY,"For every task technology cannot perform in full (substitution_scope MAJOR or NONE): the main remaining constraint (CAPABILITY, EMBODIMENT, AUTHORITY, INTERPERSONAL)"
-data/tasks/technology_tasks.csv,bottleneck_secondary,str,7724,18796,AUTHORITY,"Secondary constraint, same codes"
-data/tasks/technology_tasks.csv,prospective_ai,int64,18796,18796,0,Prospective AI: has_ai or capability_primary (the paper's prospective exposure)
-data/tasks/technology_tasks.csv,capability_primary,int64,18796,18796,0,1 if bottleneck_primary is CAPABILITY: AI cannot yet reliably do the task's cognitive or digital substance. Includes tasks AI already does in part (has_ai = 1)
-data/tasks/technology_tasks.csv,prospective_ai_increment,int64,18796,18796,0,1 if prospective_ai = 1 and has_ai = 0: the tasks prospective AI adds to current AI
-data/tasks/technology_tasks.csv,rationales,str,7166,18796,Rule 3.9: the budget is an explicit formal output. Budgeting and planning softwa,The model's reasoning for the technology classification (exposed tasks only)
+measure/onet_tasks.csv,onet_soc_code,str,18796,18796,11-1011.00,O*NET-SOC 2019 occupation code (O*NET 30.2)
+measure/onet_tasks.csv,task_number,str,18796,18796,T01,"Task number within the occupation, as in the O*NET task file"
+measure/onet_tasks.csv,onet_task_id,int64,18796,18796,8823,O*NET task ID
+measure/onet_tasks.csv,job_title,str,18796,18796,Chief Executives,O*NET occupation title
+measure/onet_tasks.csv,task_description,str,18796,18796,Direct or coordinate an organization's financial or budget activities to fund op,O*NET task statement
+measure/onet_tasks.csv,n_tasks,int64,18796,18796,31,Number of O*NET tasks in the occupation (K)
+measure/onet_tasks.csv,task_time,float64,18796,18796,231.99050000000003,Times per year the task is done: (f1 + 2 f2 + 12 f3 + 52 f4 + 365 f5 + 1000 f6 + 3650 f7)/100
+measure/onet_tasks.csv,task_value,float64,18796,18796,3.3646879999999997,Importance x relevance / 100
+measure/task_measures.csv,onet_soc_code,str,18796,18796,11-1011.00,O*NET-SOC 2019 occupation code (O*NET 30.2)
+measure/task_measures.csv,task_number,str,18796,18796,T01,"Task number within the occupation, as in the O*NET task file"
+measure/task_measures.csv,coreness_rank,int64,18796,18796,6,"Rank of the task within its occupation, 1 = most core, K = most peripheral (language model)"
+measure/task_measures.csv,coreness,float64,18796,18796,0.833333333333,"Coreness index (K - rank)/(K - 1): 1 for the most core task of the occupation, 0 for the most peripheral"
+measure/task_measures.csv,has_rob,int64,18796,18796,0,"1 if a robotics family can perform the task, in full or its major component"
+measure/task_measures.csv,has_equip,int64,18796,18796,0,1 if a dedicated-equipment family can perform the task
+measure/task_measures.csv,has_soft,int64,18796,18796,0,1 if a specialized-software family can perform the task (the prompt's deterministic software class)
+measure/task_measures.csv,has_ai,int64,18796,18796,0,1 if an AI family can perform the task (current AI)
+measure/task_measures.csv,has_any_automation,int64,18796,18796,0,Past automation (non-AI): has_rob or has_equip or has_soft. Used for 1980-2020
+measure/task_measures.csv,prospective_ai,int64,18796,18796,0,Prospective AI: 1 if current AI can perform the task (has_ai) or its main remaining constraint is AI capability (the paper's prospective exposure)
+measure/task_measures.csv,tier1_classes,str,7166,18796,SOFT,"Technology classes that can perform the task (ROB, EQUIP, SOFT, AI), separated by |"
+measure/task_measures.csv,tier2_families,str,7166,18796,SOFT_ESTIMATING_CONFIG,"Technology families that can perform the task, separated by | (see data/technology_families.csv)"
+measure/full_automation.csv,occ1990dd_18,int64,137,137,23,"Census occupation: occ1990dd, 2018 vintage (Autor et al. 2024), 306 occupations"
+measure/full_automation.csv,decision_pass1,str,137,137,INTEGRATED,"The model's decision in the first pass: DIRECT DISPLACEMENT, INTEGRATED or NO"
+measure/full_automation.csv,decision_pass2,str,137,137,INTEGRATED,"The model's decision in the second, independent pass (same codes); the 20 occupations coded DIRECT DISPLACEMENT in both passes are fully automated in Table 3"
+measure/full_automation.csv,named_example,int64,137,137,0,1 if the prompt names the occupation as an example
+measure/full_automation.csv,work_now_done_by,str,137,137,the same workers,"From pass 1: how the work is now done, in the model's words (for example by autonomous systems, by end users, or by workers with other skills)"
+measure/full_automation.csv,technology,str,137,137,"Spreadsheets, accounting and ERP software, tax preparation software","From pass 1: the technology, in the model's words"
+data/panel/occ_level.csv,occ1990dd_18,int64,306,306,4,"Census occupation: occ1990dd, 2018 vintage (Autor et al. 2024), 306 occupations"
+data/panel/occ_level.csv,occ_title,str,306,306,Chief executives,Census occupation title
+data/panel/occ_level.csv,broad_category,str,306,306,Management & Business,Seven broad occupation groups
+data/panel/occ_level.csv,ipums_pop_1980,float64,306,306,45080.0,Number of wage earners in 1980 (regression weight)
+data/panel/occ_level.csv,inner_core_wp,float64,306,306,0.01341330116692126,Core exposure to past automation
+data/panel/occ_level.csv,inner_peri_wp,float64,306,306,0.057183593138088795,Peripheral exposure to past automation
+data/panel/occ_level.csv,avg_exposure_wp,float64,306,306,0.035298447152505026,Average exposure to past automation
+data/panel/occ_level.csv,inner_core_ai,float64,306,306,0.058085329366980715,Core exposure to current AI
+data/panel/occ_level.csv,inner_peri_ai,float64,306,306,0.13586662432137453,Peripheral exposure to current AI
+data/panel/occ_level.csv,avg_exposure_ai,float64,306,306,0.09697597684417762,Average exposure to current AI
+data/panel/occ_level.csv,inner_core_aip,float64,306,306,0.21004205069498863,Core exposure to prospective AI
+data/panel/occ_level.csv,inner_peri_aip,float64,306,306,0.24024668221924247,Peripheral exposure to prospective AI
+data/panel/occ_level.csv,avg_exposure_aip,float64,306,306,0.22514436645711552,Average exposure to prospective AI
+data/panel/occ_level.csv,icoh_bea21_vadded_87_16,float64,306,306,0.0,"Sectoral demand shifter: change in log value added 1987-2016 across 21 BEA industries, at 1980 industry mix"
+data/panel/occ_level.csv,trade_shock_1980,float64,306,306,0.0,"Exposure to Chinese import competition, 1991-2014, at 1980 industry mix"
+data/panel/occ_level.csv,ipums_sector_manufacturing_1980,float64,306,306,0.0,1980 share of hours in manufacturing
+data/panel/occ_level.csv,high_skill_service_1980,float64,306,306,0.0,1980 share of hours in high-skill services
+data/panel/occ_level.csv,change_wage,float64,306,306,1.0027938928501134,"Change in the log of the mean hourly wage, 1980 to 2017-19"
+data/panel/occ_level.csv,change_lev_p75,float64,306,306,1.1612131496406324,Change in the log hourly wage at percentile 75
+data/panel/occ_level.csv,change_var_lnwage,float64,306,306,0.0895387727803027,Change in the variance of log hourly wages
+data/panel/occ_level.csv,change_var_lnwage_res,float64,306,306,0.09184846578551531,Change in the variance of residual log hourly wages (net of demographic characteristics)
+data/panel/occ_level.csv,change_hours,float64,306,306,3.191912044083015,Change in log annual hours
+data/panel/occ_level.csv,change_occ_pop,float64,301,306,1.053938599155087,Change in log private-sector wage and salary employment
+data/panel/occ_level.csv,change_college_share,float64,306,306,0.40488946296721595,Change in the share of hours by workers with a bachelor's degree or more
+data/panel/occ_level.csv,change_lev_p5,float64,306,306,0.815440102861327,Change in the log hourly wage at percentile 5
+data/panel/occ_level.csv,change_lev_p10,float64,306,306,0.8091240121123309,Change in the log hourly wage at percentile 10
+data/panel/occ_level.csv,change_lev_p15,float64,306,306,0.8162462069519467,Change in the log hourly wage at percentile 15
+data/panel/occ_level.csv,change_lev_p20,float64,306,306,0.8144968588333614,Change in the log hourly wage at percentile 20
+data/panel/occ_level.csv,change_lev_p25,float64,306,306,0.8381390253968637,Change in the log hourly wage at percentile 25
+data/panel/occ_level.csv,change_lev_p30,float64,306,306,0.8806070056027124,Change in the log hourly wage at percentile 30
+data/panel/occ_level.csv,change_lev_p35,float64,306,306,0.8972781816325592,Change in the log hourly wage at percentile 35
+data/panel/occ_level.csv,change_lev_p40,float64,306,306,0.9177507880362006,Change in the log hourly wage at percentile 40
+data/panel/occ_level.csv,change_lev_p45,float64,306,306,0.9656030826009285,Change in the log hourly wage at percentile 45
+data/panel/occ_level.csv,change_lev_p50,float64,306,306,0.9657231453549837,Change in the log hourly wage at percentile 50
+data/panel/occ_level.csv,change_lev_p55,float64,306,306,0.9935154345471533,Change in the log hourly wage at percentile 55
+data/panel/occ_level.csv,change_lev_p60,float64,306,306,1.0480554895292178,Change in the log hourly wage at percentile 60
+data/panel/occ_level.csv,change_lev_p65,float64,306,306,1.1044760283768662,Change in the log hourly wage at percentile 65
+data/panel/occ_level.csv,change_lev_p70,float64,306,306,1.1857101428762555,Change in the log hourly wage at percentile 70
+data/panel/occ_level.csv,change_lev_p80,float64,306,306,1.1803936528995411,Change in the log hourly wage at percentile 80
+data/panel/occ_level.csv,change_lev_p85,float64,306,306,1.165196508326917,Change in the log hourly wage at percentile 85
+data/panel/occ_level.csv,change_lev_p90,float64,306,306,1.074543212807432,Change in the log hourly wage at percentile 90
+data/panel/occ_level.csv,change_lev_p95,float64,306,306,1.0430349150308444,Change in the log hourly wage at percentile 95
+data/panel/occ_level.csv,change_wrel_p5,float64,306,306,-0.06516690274138548,Change in the log hourly wage at percentile 5 minus the change at the 30th
+data/panel/occ_level.csv,change_wrel_p10,float64,306,306,-0.07148299349038156,Change in the log hourly wage at percentile 10 minus the change at the 30th
+data/panel/occ_level.csv,change_wrel_p15,float64,306,306,-0.06436079865076572,Change in the log hourly wage at percentile 15 minus the change at the 30th
+data/panel/occ_level.csv,change_wrel_p20,float64,306,306,-0.06611014676935101,Change in the log hourly wage at percentile 20 minus the change at the 30th
+data/panel/occ_level.csv,change_wrel_p25,float64,306,306,-0.04246798020584874,Change in the log hourly wage at percentile 25 minus the change at the 30th
+data/panel/occ_level.csv,change_wrel_p30,float64,306,306,0.0,Change in the log hourly wage at percentile 30 minus the change at the 30th
+data/panel/occ_level.csv,change_wrel_p35,float64,306,306,0.0166711760298468,Change in the log hourly wage at percentile 35 minus the change at the 30th
+data/panel/occ_level.csv,change_wrel_p40,float64,306,306,0.03714378243348815,Change in the log hourly wage at percentile 40 minus the change at the 30th
+data/panel/occ_level.csv,change_wrel_p45,float64,306,306,0.0849960769982161,Change in the log hourly wage at percentile 45 minus the change at the 30th
+data/panel/occ_level.csv,change_wrel_p50,float64,306,306,0.08511613975227128,Change in the log hourly wage at percentile 50 minus the change at the 30th
+data/panel/occ_level.csv,change_wrel_p55,float64,306,306,0.11290842894444086,Change in the log hourly wage at percentile 55 minus the change at the 30th
+data/panel/occ_level.csv,change_wrel_p60,float64,306,306,0.16744848392650535,Change in the log hourly wage at percentile 60 minus the change at the 30th
+data/panel/occ_level.csv,change_wrel_p65,float64,306,306,0.22386902277415377,Change in the log hourly wage at percentile 65 minus the change at the 30th
+data/panel/occ_level.csv,change_wrel_p70,float64,306,306,0.3051031372735431,Change in the log hourly wage at percentile 70 minus the change at the 30th
+data/panel/occ_level.csv,change_wrel_p75,float64,306,306,0.28060614403791995,Change in the log hourly wage at percentile 75 minus the change at the 30th
+data/panel/occ_level.csv,change_wrel_p80,float64,306,306,0.2997866472968287,Change in the log hourly wage at percentile 80 minus the change at the 30th
+data/panel/occ_level.csv,change_wrel_p85,float64,306,306,0.28458950272420447,Change in the log hourly wage at percentile 85 minus the change at the 30th
+data/panel/occ_level.csv,change_wrel_p90,float64,306,306,0.1939362072047195,Change in the log hourly wage at percentile 90 minus the change at the 30th
+data/panel/occ_level.csv,change_wrel_p95,float64,306,306,0.162427909428132,Change in the log hourly wage at percentile 95 minus the change at the 30th
+data/panel/occ_level.csv,ipums_hrwage_1980,float64,306,306,22.12645245239111,"Mean hourly wage, 1980, 2007 dollars"
+data/panel/occ_level.csv,ipums_hrwage_2018,float64,306,306,60.314209886983754,"Mean hourly wage, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,ipums_var_lnhrwage_1980,float64,306,306,0.40020975830607197,"Variance of log hourly wages, 1980"
+data/panel/occ_level.csv,ipums_var_lnhrwage_2018,float64,306,306,0.48974853108637467,"Variance of log hourly wages, 2017-19 (pooled ACS)"
+data/panel/occ_level.csv,ipums_var_lnhrwage_res_1980,float64,306,306,0.3497138038643787,"Variance of residual log hourly wages, 1980"
+data/panel/occ_level.csv,ipums_var_lnhrwage_res_2018,float64,306,306,0.44156226964989403,"Variance of residual log hourly wages, 2017-19 (pooled ACS)"
+data/panel/occ_level.csv,ipums_whours_1980,float64,306,306,84757990.0,"Annual hours worked by wage earners, 1980"
+data/panel/occ_level.csv,ipums_whours_2018,float64,306,306,2062578263.0,"Annual hours worked by wage earners, 2017-19 (pooled ACS)"
+data/panel/occ_level.csv,ipums_emppriv_1980,float64,306,306,0.0,"Private-sector wage and salary employment, 1980"
+data/panel/occ_level.csv,ipums_emppriv_2018,float64,306,306,768187.3333333334,"Private-sector wage and salary employment, 2017-19 (pooled ACS)"
+data/panel/occ_level.csv,ipums_pop_2018,float64,306,306,858675.3333333334,"Number of wage earners, 2017-19 (pooled ACS)"
+data/panel/occ_level.csv,p5_hrwage_1980,float64,306,306,6.427183453663045,"Hourly wage at percentile 5, 1980, 2007 dollars"
+data/panel/occ_level.csv,p10_hrwage_1980,float64,306,306,9.097270315882291,"Hourly wage at percentile 10, 1980, 2007 dollars"
+data/panel/occ_level.csv,p15_hrwage_1980,float64,306,306,10.948736933213748,"Hourly wage at percentile 15, 1980, 2007 dollars"
+data/panel/occ_level.csv,p20_hrwage_1980,float64,306,306,12.667932409563994,"Hourly wage at percentile 20, 1980, 2007 dollars"
+data/panel/occ_level.csv,p25_hrwage_1980,float64,306,306,14.13936878652197,"Hourly wage at percentile 25, 1980, 2007 dollars"
+data/panel/occ_level.csv,p30_hrwage_1980,float64,306,306,15.057189046471844,"Hourly wage at percentile 30, 1980, 2007 dollars"
+data/panel/occ_level.csv,p35_hrwage_1980,float64,306,306,16.381691881427383,"Hourly wage at percentile 35, 1980, 2007 dollars"
+data/panel/occ_level.csv,p40_hrwage_1980,float64,306,306,17.344966670485956,"Hourly wage at percentile 40, 1980, 2007 dollars"
+data/panel/occ_level.csv,p45_hrwage_1980,float64,306,306,18.30703736605821,"Hourly wage at percentile 45, 1980, 2007 dollars"
+data/panel/occ_level.csv,p50_hrwage_1980,float64,306,306,19.753153643132396,"Hourly wage at percentile 50, 1980, 2007 dollars"
+data/panel/occ_level.csv,p55_hrwage_1980,float64,306,306,20.981328999182075,"Hourly wage at percentile 55, 1980, 2007 dollars"
+data/panel/occ_level.csv,p60_hrwage_1980,float64,306,306,22.245627159821456,"Hourly wage at percentile 60, 1980, 2007 dollars"
+data/panel/occ_level.csv,p65_hrwage_1980,float64,306,306,23.618954287082925,"Hourly wage at percentile 65, 1980, 2007 dollars"
+data/panel/occ_level.csv,p70_hrwage_1980,float64,306,306,25.051164982954553,"Hourly wage at percentile 70, 1980, 2007 dollars"
+data/panel/occ_level.csv,p75_hrwage_1980,float64,306,306,27.253795996150103,"Hourly wage at percentile 75, 1980, 2007 dollars"
+data/panel/occ_level.csv,p80_hrwage_1980,float64,306,306,29.166584505852125,"Hourly wage at percentile 80, 1980, 2007 dollars"
+data/panel/occ_level.csv,p85_hrwage_1980,float64,306,306,32.114511161891706,"Hourly wage at percentile 85, 1980, 2007 dollars"
+data/panel/occ_level.csv,p90_hrwage_1980,float64,306,306,36.395732446596476,"Hourly wage at percentile 90, 1980, 2007 dollars"
+data/panel/occ_level.csv,p95_hrwage_1980,float64,306,306,45.35920504103424,"Hourly wage at percentile 95, 1980, 2007 dollars"
+data/panel/occ_level.csv,p5_hrwage_2018,float64,306,306,14.526528260277473,"Hourly wage at percentile 5, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,p10_hrwage_2018,float64,306,306,20.431920643465574,"Hourly wage at percentile 10, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,p15_hrwage_2018,float64,306,306,24.765964416321907,"Hourly wage at percentile 15, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,p20_hrwage_2018,float64,306,306,28.604688900851805,"Hourly wage at percentile 20, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,p25_hrwage_2018,float64,306,306,32.69107302954492,"Hourly wage at percentile 25, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,p30_hrwage_2018,float64,306,306,36.32341447727213,"Hourly wage at percentile 30, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,p35_hrwage_2018,float64,306,306,40.1829406729146,"Hourly wage at percentile 35, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,p40_hrwage_2018,float64,306,306,43.42577448160595,"Hourly wage at percentile 40, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,p45_hrwage_2018,float64,306,306,48.08107382211137,"Hourly wage at percentile 45, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,p50_hrwage_2018,float64,306,306,51.88534093906165,"Hourly wage at percentile 50, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,p55_hrwage_2018,float64,306,306,56.664526584544525,"Hourly wage at percentile 55, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,p60_hrwage_2018,float64,306,306,63.44674843091778,"Hourly wage at percentile 60, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,p65_hrwage_2018,float64,306,306,71.27356959758087,"Hourly wage at percentile 65, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,p70_hrwage_2018,float64,306,306,81.99272104918606,"Hourly wage at percentile 70, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,p75_hrwage_2018,float64,306,306,87.0433232986499,"Hourly wage at percentile 75, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,p80_hrwage_2018,float64,306,306,94.95635268943624,"Hourly wage at percentile 80, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,p85_hrwage_2018,float64,306,306,102.97688004306647,"Hourly wage at percentile 85, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,p90_hrwage_2018,float64,306,306,106.59053736394186,"Hourly wage at percentile 90, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,p95_hrwage_2018,float64,306,306,128.72110005383308,"Hourly wage at percentile 95, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_level.csv,change_grad_share,float64,306,306,0.12937510848883496,Change in the share of hours by workers with a graduate degree
+data/panel/occ_level.csv,ipums_grad_1980,float64,306,306,0.2191723753713367,"Share of hours by workers with a graduate degree, 1980"
+data/panel/occ_level.csv,ipums_grad_2018,float64,306,306,0.34854748386017165,"Share of hours by workers with a graduate degree, 2017-19 (pooled ACS)"
+data/panel/occ_group.csv,occ1990dd_18,float64,1223,1223,4.0,"Census occupation: occ1990dd, 2018 vintage (Autor et al. 2024), 306 occupations"
+data/panel/occ_group.csv,occ_title,str,1223,1223,Chief executives,Census occupation title
+data/panel/occ_group.csv,broad_category,str,1223,1223,Management & Business,Seven broad occupation groups
+data/panel/occ_group.csv,mgroup,str,1223,1223,college_men,Demographic cell: men or women x college or non-college
+data/panel/occ_group.csv,ipums_pop_1980,float64,1223,1223,11700.0,Number of wage earners in 1980 (regression weight)
+data/panel/occ_group.csv,agg_pop_1980,float64,1223,1223,45080.0,Occupation total of 1980 wage earners
+data/panel/occ_group.csv,inner_core_wp,float64,1223,1223,0.01341330116692126,Core exposure to past automation
+data/panel/occ_group.csv,inner_peri_wp,float64,1223,1223,0.057183593138088795,Peripheral exposure to past automation
+data/panel/occ_group.csv,icoh_bea21_vadded_87_16,float64,1223,1223,0.0,"Sectoral demand shifter: change in log value added 1987-2016 across 21 BEA industries, at 1980 industry mix"
+data/panel/occ_group.csv,trade_shock_1980,float64,1223,1223,0.0,"Exposure to Chinese import competition, 1991-2014, at 1980 industry mix"
+data/panel/occ_group.csv,ipums_sector_manufacturing_1980,float64,1223,1223,0.0,1980 share of hours in manufacturing
+data/panel/occ_group.csv,high_skill_service_1980,float64,1223,1223,0.0,1980 share of hours in high-skill services
+data/panel/occ_group.csv,change_wage,float64,1196,1223,0.889159809142801,"Change in the log of the mean hourly wage, 1980 to 2017-19"
+data/panel/occ_group.csv,change_cell_p75,float64,1196,1223,1.0210842616458895,Change in the log hourly wage at percentile 75 within the cell
+data/panel/occ_group.csv,change_var_lnwage,float64,1187,1223,0.07831943780464257,Change in the variance of log hourly wages
+data/panel/occ_group.csv,change_var_lnwage_res,float64,1187,1223,0.08711782652900024,Change in the variance of residual log hourly wages (net of demographic characteristics)
+data/panel/occ_group.csv,change_hours,float64,1196,1223,3.8419883566391384,Change in log annual hours
+data/panel/occ_group.csv,change_occ_pop,float64,1169,1223,0.8913862708978204,Change in log private-sector wage and salary employment
+data/panel/occ_group.csv,change_cell_p10,float64,1196,1223,0.688694293991742,Change in the log hourly wage at percentile 10 within the cell
+data/panel/occ_group.csv,change_cell_p25,float64,1196,1223,0.801648212505214,Change in the log hourly wage at percentile 25 within the cell
+data/panel/occ_group.csv,change_cell_p30,float64,1196,1223,0.7909720410155869,Change in the log hourly wage at percentile 30 within the cell
+data/panel/occ_group.csv,change_cell_p50,float64,1196,1223,0.8852232090754977,Change in the log hourly wage at percentile 50 within the cell
+data/panel/occ_group.csv,change_cell_p70,float64,1196,1223,1.0113413336872799,Change in the log hourly wage at percentile 70 within the cell
+data/panel/occ_group.csv,change_cell_p90,float64,1196,1223,0.9296637653482369,Change in the log hourly wage at percentile 90 within the cell
+data/panel/occ_group.csv,change_cell_wrel_p10,float64,1196,1223,-0.10227774702384496,Change in the log hourly wage at percentile 10 within the cell minus the change at the cell's 30th
+data/panel/occ_group.csv,change_cell_wrel_p50,float64,1196,1223,0.09425116805991074,Change in the log hourly wage at percentile 50 within the cell minus the change at the cell's 30th
+data/panel/occ_group.csv,change_cell_wrel_p70,float64,1196,1223,0.22036929267169292,Change in the log hourly wage at percentile 70 within the cell minus the change at the cell's 30th
+data/panel/occ_group.csv,change_cell_wrel_p90,float64,1196,1223,0.13869172433264998,Change in the log hourly wage at percentile 90 within the cell minus the change at the cell's 30th
+data/panel/occ_group.csv,ipums_hrwage_1980,float64,1219,1223,27.525074047978837,"Mean hourly wage, 1980, 2007 dollars"
+data/panel/occ_group.csv,ipums_hrwage_2018,float64,1199,1223,66.97083204273228,"Mean hourly wage, 2017-19 (pooled ACS), 2007 dollars"
+data/panel/occ_group.csv,ipums_var_lnhrwage_1980,float64,1211,1223,0.3444701467701655,"Variance of log hourly wages, 1980"
+data/panel/occ_group.csv,ipums_var_lnhrwage_2018,float64,1195,1223,0.4227895845748081,"Variance of log hourly wages, 2017-19 (pooled ACS)"
+data/panel/occ_group.csv,ipums_var_lnhrwage_res_1980,float64,1211,1223,0.31505882606432584,"Variance of residual log hourly wages, 1980"
+data/panel/occ_group.csv,ipums_var_lnhrwage_res_2018,float64,1195,1223,0.4021766525933261,"Variance of residual log hourly wages, 2017-19 (pooled ACS)"
+data/panel/occ_group.csv,ipums_whours_1980,float64,1219,1223,25448400.0,"Annual hours worked by wage earners, 1980"
+data/panel/occ_group.csv,ipums_whours_2018,float64,1199,1223,1186355437.8333333,"Annual hours worked by wage earners, 2017-19 (pooled ACS)"
+data/panel/occ_group.csv,ipums_emppriv_1980,float64,1223,1223,0.0,"Private-sector wage and salary employment, 1980"
+data/panel/occ_group.csv,ipums_emppriv_2018,float64,1200,1223,435293.3333333333,"Private-sector wage and salary employment, 2017-19 (pooled ACS)"
+data/panel/occ_group.csv,change_emppaid,float64,1194,1223,3.718369170373675,Change in log paid employment (private and public wage and salary)
+data/panel/occ_group.csv,change_empraw,float64,1199,1223,3.9601551172242857,Change in log employment (all employed but unpaid family workers)
+data/panel/occ_group.csv,change_participation,float64,1200,1223,-0.007198999217898017,Change in participation: employed / (employed + unemployed + not in the labor force)
+data/panel/occ_group.csv,change_wage_res,float64,1196,1223,0.7752181246709355,Change in the log mean residual hourly wage
+data/panel/occ_group.csv,change_wage_ft,float64,1194,1223,0.8909392588230531,Change in the log mean hourly wage of full-time full-year workers
+data/panel/occ_group.csv,change_var_lnwage_ft,float64,1178,1223,0.10088531342818452,Change in the variance of log hourly wages of full-time full-year workers
+data/panel/occ_group.csv,change_wkwage,float64,1196,1223,0.9824467656815532,Change in the log mean weekly wage
+data/crosswalks/onet_to_occ1990dd.csv,onet_soc_code,str,947,947,11-1011.00,O*NET-SOC 2019 occupation code (O*NET 30.2)
+data/crosswalks/onet_to_occ1990dd.csv,occ1990dd_18,int64,947,947,4,"Census occupation: occ1990dd, 2018 vintage (Autor et al. 2024), 306 occupations"
+data/crosswalks/onet_to_occ1990dd.csv,afac2,float64,947,947,1.0,Share of the O*NET occupation assigned to this Census occupation (1/k for k destinations)
+data/crosswalks/onet_oews_weights.csv,onet_soc_code,str,923,923,11-1011.00,O*NET-SOC 2019 occupation code (O*NET 30.2)
+data/crosswalks/onet_oews_weights.csv,oews_weight,float64,923,923,27549445250.0,May 2025 OEWS wage bill (employment x mean annual wage) assigned to the O*NET occupation
 data/exposure/onet_occupation_exposure.csv,onet_soc_code,str,923,923,11-1011.00,O*NET-SOC 2019 occupation code (O*NET 30.2)
 data/exposure/onet_occupation_exposure.csv,soc2018_code,str,923,923,11-1011,SOC 2018 detailed code: the first seven characters of the O*NET-SOC code
 data/exposure/onet_occupation_exposure.csv,title,str,923,923,Chief Executives,O*NET occupation title
 data/exposure/onet_occupation_exposure.csv,n_tasks,int64,923,923,31,Number of O*NET tasks in the occupation (K)
-data/exposure/onet_occupation_exposure.csv,core_robeq,float64,923,923,0.0,Core exposure to robotics and dedicated equipment
-data/exposure/onet_occupation_exposure.csv,peri_robeq,float64,923,923,0.0,Peripheral exposure to robotics and dedicated equipment
-data/exposure/onet_occupation_exposure.csv,avg_robeq,float64,923,923,0.0,Average exposure to robotics and dedicated equipment
-data/exposure/onet_occupation_exposure.csv,core_soft,float64,923,923,0.024274093451238623,Core exposure to specialized software
-data/exposure/onet_occupation_exposure.csv,peri_soft,float64,923,923,0.04854818690255007,Peripheral exposure to specialized software
-data/exposure/onet_occupation_exposure.csv,avg_soft,float64,923,923,0.03641114017689434,Average exposure to specialized software
-data/exposure/onet_occupation_exposure.csv,core_past,float64,923,923,0.024274093451238623,Core exposure to all past automation (non-AI)
-data/exposure/onet_occupation_exposure.csv,peri_past,float64,923,923,0.04854818690255007,Peripheral exposure to all past automation (non-AI)
-data/exposure/onet_occupation_exposure.csv,avg_past,float64,923,923,0.03641114017689434,Average exposure to all past automation (non-AI)
-data/exposure/onet_occupation_exposure.csv,core_ai,float64,923,923,0.023345336247982695,Core exposure to current AI
-data/exposure/onet_occupation_exposure.csv,peri_ai,float64,923,923,0.10937004185423997,Peripheral exposure to current AI
-data/exposure/onet_occupation_exposure.csv,avg_ai,float64,923,923,0.06635768905111133,Average exposure to current AI
-data/exposure/onet_occupation_exposure.csv,core_aip,float64,923,923,0.15077807192842663,Core exposure to prospective AI
-data/exposure/onet_occupation_exposure.csv,peri_aip,float64,923,923,0.13784959575045555,Peripheral exposure to prospective AI
-data/exposure/onet_occupation_exposure.csv,avg_aip,float64,923,923,0.14431383383944107,Average exposure to prospective AI
-data/exposure/onet_occupation_exposure.csv,oews_employment_2025,float64,923,923,102175.0,"May 2025 OEWS employment, split equally among O*NET occupations sharing an OEWS code"
+data/exposure/onet_occupation_exposure.csv,core_robotics_equipment,float64,923,923,0.0,Core exposure to robotics and dedicated equipment
+data/exposure/onet_occupation_exposure.csv,peri_robotics_equipment,float64,923,923,0.0,Peripheral exposure to robotics and dedicated equipment
+data/exposure/onet_occupation_exposure.csv,avg_robotics_equipment,float64,923,923,0.0,Average exposure to robotics and dedicated equipment
+data/exposure/onet_occupation_exposure.csv,core_software,float64,923,923,0.024274093451238623,Core exposure to specialized software
+data/exposure/onet_occupation_exposure.csv,peri_software,float64,923,923,0.04854818690255007,Peripheral exposure to specialized software
+data/exposure/onet_occupation_exposure.csv,avg_software,float64,923,923,0.03641114017689434,Average exposure to specialized software
+data/exposure/onet_occupation_exposure.csv,core_past_automation,float64,923,923,0.024274093451238623,Core exposure to all past automation (non-AI)
+data/exposure/onet_occupation_exposure.csv,peri_past_automation,float64,923,923,0.04854818690255007,Peripheral exposure to all past automation (non-AI)
+data/exposure/onet_occupation_exposure.csv,avg_past_automation,float64,923,923,0.03641114017689434,Average exposure to all past automation (non-AI)
+data/exposure/onet_occupation_exposure.csv,core_current_ai,float64,923,923,0.023345336247982695,Core exposure to current AI
+data/exposure/onet_occupation_exposure.csv,peri_current_ai,float64,923,923,0.10937004185423997,Peripheral exposure to current AI
+data/exposure/onet_occupation_exposure.csv,avg_current_ai,float64,923,923,0.06635768905111133,Average exposure to current AI
+data/exposure/onet_occupation_exposure.csv,core_prospective_ai,float64,923,923,0.15077807192842663,Core exposure to prospective AI
+data/exposure/onet_occupation_exposure.csv,peri_prospective_ai,float64,923,923,0.13784959575045555,Peripheral exposure to prospective AI
+data/exposure/onet_occupation_exposure.csv,avg_prospective_ai,float64,923,923,0.14431383383944107,Average exposure to prospective AI
+data/exposure/onet_occupation_exposure.csv,oews_employment_2025,float64,923,923,102175.0,"May 2025 OEWS employment, split equally among O*NET occupations sharing an OEWS code (codes OEWS does not publish in detail through their broad group; see docs/DATA_CONSTRUCTION.md of the replication package)"
 data/exposure/onet_occupation_exposure.csv,oews_mean_wage_2025,float64,921,923,269630.0,"May 2025 OEWS mean annual wage (own or broad group; 2,080 x the hourly mean where OEWS publishes only that; missing where it publishes none)"
 data/exposure/census_occupation_exposure.csv,occ1990dd_18,int64,306,306,4,"Census occupation: occ1990dd, 2018 vintage (Autor et al. 2024), 306 occupations"
 data/exposure/census_occupation_exposure.csv,occ_title,str,306,306,Chief executives,Census occupation title
 data/exposure/census_occupation_exposure.csv,broad_category,str,306,306,Management & Business,Seven broad occupation groups
 data/exposure/census_occupation_exposure.csv,ipums_pop_1980,float64,306,306,45080.0,Number of wage earners in 1980 (regression weight)
-data/exposure/census_occupation_exposure.csv,core_robeq,float64,306,306,0.0,Core exposure to robotics and dedicated equipment
-data/exposure/census_occupation_exposure.csv,peri_robeq,float64,306,306,0.0,Peripheral exposure to robotics and dedicated equipment
-data/exposure/census_occupation_exposure.csv,avg_robeq,float64,306,306,0.0,Average exposure to robotics and dedicated equipment
-data/exposure/census_occupation_exposure.csv,core_soft,float64,306,306,0.01341330116692126,Core exposure to specialized software
-data/exposure/census_occupation_exposure.csv,peri_soft,float64,306,306,0.05718359313808879,Peripheral exposure to specialized software
-data/exposure/census_occupation_exposure.csv,avg_soft,float64,306,306,0.035298447152505026,Average exposure to specialized software
-data/exposure/census_occupation_exposure.csv,core_past,float64,306,306,0.01341330116692126,Core exposure to all past automation (non-AI)
-data/exposure/census_occupation_exposure.csv,peri_past,float64,306,306,0.05718359313808879,Peripheral exposure to all past automation (non-AI)
-data/exposure/census_occupation_exposure.csv,avg_past,float64,306,306,0.035298447152505026,Average exposure to all past automation (non-AI)
-data/exposure/census_occupation_exposure.csv,core_ai,float64,306,306,0.058085329366980715,Core exposure to current AI
-data/exposure/census_occupation_exposure.csv,peri_ai,float64,306,306,0.13586662432137453,Peripheral exposure to current AI
-data/exposure/census_occupation_exposure.csv,avg_ai,float64,306,306,0.09697597684417762,Average exposure to current AI
-data/exposure/census_occupation_exposure.csv,core_aip,float64,306,306,0.21004205069498863,Core exposure to prospective AI
-data/exposure/census_occupation_exposure.csv,peri_aip,float64,306,306,0.24024668221924247,Peripheral exposure to prospective AI
-data/exposure/census_occupation_exposure.csv,avg_aip,float64,306,306,0.22514436645711552,Average exposure to prospective AI
-data/exposure/census_exposure_other_models.csv,measure_varied,object,3060,3060,none,"Which measure comes from the other model: none (baseline: Claude Fable 5.2 for both), coreness, technology, or both"
-data/exposure/census_exposure_other_models.csv,model,object,3060,3060,Claude Fable 5.2,"Language model, by its public name"
-data/exposure/census_exposure_other_models.csv,occ1990dd_18,int64,3060,3060,4,"Census occupation: occ1990dd, 2018 vintage (Autor et al. 2024), 306 occupations"
-data/exposure/census_exposure_other_models.csv,inner_core_wp,float64,3060,3060,0.013413301166921262,Core exposure to past automation under this version
-data/exposure/census_exposure_other_models.csv,inner_peri_wp,float64,3060,3060,0.05718359313808881,Peripheral exposure to past automation under this version
-data/exposure/census_exposure_other_models.csv,avg_exposure_wp,float64,3060,3060,0.03529844715250503,Average exposure to past automation under this version
-data/exposure/model_agreement.csv,measure,str,6,7,coreness,Which measure the agreement refers to: coreness (panel A) or technology (panel B); empty for the baseline row
-data/exposure/model_agreement.csv,panel,str,6,7,A,Table panel
-data/exposure/model_agreement.csv,model,str,7,7,Claude Fable 5.2 (baseline),"Language model, by its public name"
-data/exposure/model_agreement.csv,agreement,float64,6,7,0.9669762641898865,Agreement statistic with the baseline (see agreement_definition)
-data/exposure/model_agreement.csv,agreement_definition,str,6,7,median within-occupation Spearman correlation of coreness ranks with the baselin,Definition of the agreement statistic
+data/exposure/census_occupation_exposure.csv,core_robotics_equipment,float64,306,306,0.0,Core exposure to robotics and dedicated equipment
+data/exposure/census_occupation_exposure.csv,peri_robotics_equipment,float64,306,306,0.0,Peripheral exposure to robotics and dedicated equipment
+data/exposure/census_occupation_exposure.csv,avg_robotics_equipment,float64,306,306,0.0,Average exposure to robotics and dedicated equipment
+data/exposure/census_occupation_exposure.csv,core_software,float64,306,306,0.01341330116692126,Core exposure to specialized software
+data/exposure/census_occupation_exposure.csv,peri_software,float64,306,306,0.05718359313808879,Peripheral exposure to specialized software
+data/exposure/census_occupation_exposure.csv,avg_software,float64,306,306,0.035298447152505026,Average exposure to specialized software
+data/exposure/census_occupation_exposure.csv,core_past_automation,float64,306,306,0.01341330116692126,Core exposure to all past automation (non-AI)
+data/exposure/census_occupation_exposure.csv,peri_past_automation,float64,306,306,0.05718359313808879,Peripheral exposure to all past automation (non-AI)
+data/exposure/census_occupation_exposure.csv,avg_past_automation,float64,306,306,0.035298447152505026,Average exposure to all past automation (non-AI)
+data/exposure/census_occupation_exposure.csv,core_current_ai,float64,306,306,0.058085329366980715,Core exposure to current AI
+data/exposure/census_occupation_exposure.csv,peri_current_ai,float64,306,306,0.13586662432137453,Peripheral exposure to current AI
+data/exposure/census_occupation_exposure.csv,avg_current_ai,float64,306,306,0.09697597684417762,Average exposure to current AI
+data/exposure/census_occupation_exposure.csv,core_prospective_ai,float64,306,306,0.21004205069498863,Core exposure to prospective AI
+data/exposure/census_occupation_exposure.csv,peri_prospective_ai,float64,306,306,0.24024668221924247,Peripheral exposure to prospective AI
+data/exposure/census_occupation_exposure.csv,avg_prospective_ai,float64,306,306,0.22514436645711552,Average exposure to prospective AI
 data/technology_families.csv,family,str,36,36,ROB_AMR,Technology family code
 data/technology_families.csv,tech_class,str,36,36,ROB,"Technology class: ROB, EQUIP, SOFT, or AI"
 data/technology_families.csv,label,str,36,36,Autonomous mobile transport robots,"Family name, as given to the model"
@@ -110,194 +239,6 @@ data/technology_families.csv,n_tasks,int64,36,36,54,"Number of tasks (of 18,796)
 data/technology_families.csv,n_occupations,int64,36,36,41,Number of occupations with at least one task the family can perform
 data/technology_families.csv,mean_coreness,float64,36,36,0.4108046540919685,Mean coreness of the tasks the family can perform (0.5 = no tilt)
 data/technology_families.csv,share_core_half,float64,36,36,0.3888888888888889,Share of the family's tasks in the more core half of their occupation
-data/crosswalks/onet_to_occ1990dd.csv,onet_soc_code,str,947,947,11-1011.00,O*NET-SOC 2019 occupation code (O*NET 30.2)
-data/crosswalks/onet_to_occ1990dd.csv,occ1990dd_18,int64,947,947,4,"Census occupation: occ1990dd, 2018 vintage (Autor et al. 2024), 306 occupations"
-data/crosswalks/onet_to_occ1990dd.csv,afac2,float64,947,947,1.0,Share of the O*NET occupation assigned to this Census occupation (1/k for k destinations)
-data/crosswalks/onet_oews_weights.csv,onet_soc_code,str,923,923,11-1011.00,O*NET-SOC 2019 occupation code (O*NET 30.2)
-data/crosswalks/onet_oews_weights.csv,oews_weight,float64,923,923,27549445250.0,May 2025 OEWS wage bill (employment x mean annual wage) assigned to the O*NET occupation
-data/panel/occupation_panel.csv,occ1990dd_18,int64,306,306,4,"Census occupation: occ1990dd, 2018 vintage (Autor et al. 2024), 306 occupations"
-data/panel/occupation_panel.csv,occ_title,str,306,306,Chief executives,Census occupation title
-data/panel/occupation_panel.csv,broad_category,str,306,306,Management & Business,Seven broad occupation groups
-data/panel/occupation_panel.csv,ipums_pop_1980,float64,306,306,45080.0,Number of wage earners in 1980 (regression weight)
-data/panel/occupation_panel.csv,inner_core_wp,float64,306,306,0.01341330116692126,Core exposure to past automation under this version
-data/panel/occupation_panel.csv,inner_peri_wp,float64,306,306,0.057183593138088795,Peripheral exposure to past automation under this version
-data/panel/occupation_panel.csv,avg_exposure_wp,float64,306,306,0.035298447152505026,Average exposure to past automation under this version
-data/panel/occupation_panel.csv,inner_core_ai,float64,306,306,0.058085329366980715,Core exposure to current AI
-data/panel/occupation_panel.csv,inner_peri_ai,float64,306,306,0.13586662432137453,Peripheral exposure to current AI
-data/panel/occupation_panel.csv,avg_exposure_ai,float64,306,306,0.09697597684417762,Average exposure to current AI
-data/panel/occupation_panel.csv,inner_core_aip,float64,306,306,0.21004205069498863,Core exposure to prospective AI
-data/panel/occupation_panel.csv,inner_peri_aip,float64,306,306,0.24024668221924247,Peripheral exposure to prospective AI
-data/panel/occupation_panel.csv,avg_exposure_aip,float64,306,306,0.22514436645711552,Average exposure to prospective AI
-data/panel/occupation_panel.csv,icoh_bea21_vadded_87_16,float64,306,306,0.0,"Sectoral demand shifter: change in log value added 1987-2016 across 21 BEA industries, at 1980 industry mix"
-data/panel/occupation_panel.csv,trade_shock_1980,float64,306,306,0.0,"Exposure to Chinese import competition, 1991-2014, at 1980 industry mix"
-data/panel/occupation_panel.csv,ipums_sector_manufacturing_1980,float64,306,306,0.0,1980 share of hours in manufacturing
-data/panel/occupation_panel.csv,high_skill_service_1980,float64,306,306,0.0,1980 share of hours in high-skill services
-data/panel/occupation_panel.csv,ipums_demo_edufemale_1980,float64,306,306,0.0762382401942283,"Share of hours by college women workers, 1980"
-data/panel/occupation_panel.csv,ipums_demo_edumale_1980,float64,306,306,0.30024779964697135,"Share of hours by college men workers, 1980"
-data/panel/occupation_panel.csv,ipums_demo_lowfemale_1980,float64,306,306,0.14964583279995194,"Share of hours by non-college women workers, 1980"
-data/panel/occupation_panel.csv,ipums_demo_lowmale_1980,float64,306,306,0.4738681273588484,"Share of hours by non-college men workers, 1980"
-data/panel/occupation_panel.csv,change_wage,float64,306,306,1.0027938928501134,"Change in the log of the mean hourly wage, 1980 to 2017-19"
-data/panel/occupation_panel.csv,change_lev_p75,float64,306,306,1.1612131496406324,Change in the log hourly wage at percentile 75
-data/panel/occupation_panel.csv,change_var_lnwage,float64,306,306,0.0895387727803027,Change in the variance of log hourly wages
-data/panel/occupation_panel.csv,change_var_lnwage_res,float64,306,306,0.09184846578551531,Change in the variance of residual log hourly wages (net of demographic characteristics)
-data/panel/occupation_panel.csv,change_hours,float64,306,306,3.191912044083015,Change in log annual hours
-data/panel/occupation_panel.csv,change_occ_pop,float64,301,306,1.053938599155087,Change in log private-sector wage and salary employment
-data/panel/occupation_panel.csv,change_college_share,float64,306,306,0.40488946296721595,Change in the share of hours by workers with a bachelor's degree or more
-data/panel/occupation_panel.csv,change_lev_p5,float64,306,306,0.815440102861327,Change in the log hourly wage at percentile 5
-data/panel/occupation_panel.csv,change_lev_p10,float64,306,306,0.8091240121123309,Change in the log hourly wage at percentile 10
-data/panel/occupation_panel.csv,change_lev_p15,float64,306,306,0.8162462069519467,Change in the log hourly wage at percentile 15
-data/panel/occupation_panel.csv,change_lev_p20,float64,306,306,0.8144968588333614,Change in the log hourly wage at percentile 20
-data/panel/occupation_panel.csv,change_lev_p25,float64,306,306,0.8381390253968637,Change in the log hourly wage at percentile 25
-data/panel/occupation_panel.csv,change_lev_p30,float64,306,306,0.8806070056027124,Change in the log hourly wage at percentile 30
-data/panel/occupation_panel.csv,change_lev_p35,float64,306,306,0.8972781816325592,Change in the log hourly wage at percentile 35
-data/panel/occupation_panel.csv,change_lev_p40,float64,306,306,0.9177507880362006,Change in the log hourly wage at percentile 40
-data/panel/occupation_panel.csv,change_lev_p45,float64,306,306,0.9656030826009285,Change in the log hourly wage at percentile 45
-data/panel/occupation_panel.csv,change_lev_p50,float64,306,306,0.9657231453549837,Change in the log hourly wage at percentile 50
-data/panel/occupation_panel.csv,change_lev_p55,float64,306,306,0.9935154345471533,Change in the log hourly wage at percentile 55
-data/panel/occupation_panel.csv,change_lev_p60,float64,306,306,1.0480554895292178,Change in the log hourly wage at percentile 60
-data/panel/occupation_panel.csv,change_lev_p65,float64,306,306,1.1044760283768662,Change in the log hourly wage at percentile 65
-data/panel/occupation_panel.csv,change_lev_p70,float64,306,306,1.1857101428762555,Change in the log hourly wage at percentile 70
-data/panel/occupation_panel.csv,change_lev_p80,float64,306,306,1.1803936528995411,Change in the log hourly wage at percentile 80
-data/panel/occupation_panel.csv,change_lev_p85,float64,306,306,1.165196508326917,Change in the log hourly wage at percentile 85
-data/panel/occupation_panel.csv,change_lev_p90,float64,306,306,1.074543212807432,Change in the log hourly wage at percentile 90
-data/panel/occupation_panel.csv,change_lev_p95,float64,306,306,1.0430349150308444,Change in the log hourly wage at percentile 95
-data/panel/occupation_panel.csv,change_wrel_p5,float64,306,306,-0.06516690274138548,Change in the log hourly wage at percentile 5 minus the change at the 30th
-data/panel/occupation_panel.csv,change_wrel_p10,float64,306,306,-0.07148299349038156,Change in the log hourly wage at percentile 10 minus the change at the 30th
-data/panel/occupation_panel.csv,change_wrel_p15,float64,306,306,-0.06436079865076572,Change in the log hourly wage at percentile 15 minus the change at the 30th
-data/panel/occupation_panel.csv,change_wrel_p20,float64,306,306,-0.06611014676935101,Change in the log hourly wage at percentile 20 minus the change at the 30th
-data/panel/occupation_panel.csv,change_wrel_p25,float64,306,306,-0.04246798020584874,Change in the log hourly wage at percentile 25 minus the change at the 30th
-data/panel/occupation_panel.csv,change_wrel_p30,float64,306,306,0.0,Change in the log hourly wage at percentile 30 minus the change at the 30th
-data/panel/occupation_panel.csv,change_wrel_p35,float64,306,306,0.0166711760298468,Change in the log hourly wage at percentile 35 minus the change at the 30th
-data/panel/occupation_panel.csv,change_wrel_p40,float64,306,306,0.03714378243348815,Change in the log hourly wage at percentile 40 minus the change at the 30th
-data/panel/occupation_panel.csv,change_wrel_p45,float64,306,306,0.0849960769982161,Change in the log hourly wage at percentile 45 minus the change at the 30th
-data/panel/occupation_panel.csv,change_wrel_p50,float64,306,306,0.08511613975227128,Change in the log hourly wage at percentile 50 minus the change at the 30th
-data/panel/occupation_panel.csv,change_wrel_p55,float64,306,306,0.11290842894444086,Change in the log hourly wage at percentile 55 minus the change at the 30th
-data/panel/occupation_panel.csv,change_wrel_p60,float64,306,306,0.16744848392650535,Change in the log hourly wage at percentile 60 minus the change at the 30th
-data/panel/occupation_panel.csv,change_wrel_p65,float64,306,306,0.22386902277415377,Change in the log hourly wage at percentile 65 minus the change at the 30th
-data/panel/occupation_panel.csv,change_wrel_p70,float64,306,306,0.3051031372735431,Change in the log hourly wage at percentile 70 minus the change at the 30th
-data/panel/occupation_panel.csv,change_wrel_p75,float64,306,306,0.28060614403791995,Change in the log hourly wage at percentile 75 minus the change at the 30th
-data/panel/occupation_panel.csv,change_wrel_p80,float64,306,306,0.2997866472968287,Change in the log hourly wage at percentile 80 minus the change at the 30th
-data/panel/occupation_panel.csv,change_wrel_p85,float64,306,306,0.28458950272420447,Change in the log hourly wage at percentile 85 minus the change at the 30th
-data/panel/occupation_panel.csv,change_wrel_p90,float64,306,306,0.1939362072047195,Change in the log hourly wage at percentile 90 minus the change at the 30th
-data/panel/occupation_panel.csv,change_wrel_p95,float64,306,306,0.162427909428132,Change in the log hourly wage at percentile 95 minus the change at the 30th
-data/panel/occupation_panel.csv,ipums_hrwage_1980,float64,306,306,22.12645245239111,"Mean hourly wage, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,ipums_hrwage_2018,float64,306,306,60.314209886983754,"Mean hourly wage, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,ipums_var_lnhrwage_1980,float64,306,306,0.40020975830607197,"Variance of log hourly wages, 1980"
-data/panel/occupation_panel.csv,ipums_var_lnhrwage_2018,float64,306,306,0.48974853108637467,"Variance of log hourly wages, 2017-19 (pooled ACS)"
-data/panel/occupation_panel.csv,ipums_var_lnhrwage_res_1980,float64,306,306,0.3497138038643787,"Variance of residual log hourly wages, 1980"
-data/panel/occupation_panel.csv,ipums_var_lnhrwage_res_2018,float64,306,306,0.44156226964989403,"Variance of residual log hourly wages, 2017-19 (pooled ACS)"
-data/panel/occupation_panel.csv,ipums_whours_1980,float64,306,306,84757990.0,"Annual hours worked by wage earners, 1980"
-data/panel/occupation_panel.csv,ipums_whours_2018,float64,306,306,2062578263.0,"Annual hours worked by wage earners, 2017-19 (pooled ACS)"
-data/panel/occupation_panel.csv,ipums_emppriv_1980,float64,306,306,0.0,"Private-sector wage and salary employment, 1980"
-data/panel/occupation_panel.csv,ipums_emppriv_2018,float64,306,306,768187.3333333334,"Private-sector wage and salary employment, 2017-19 (pooled ACS)"
-data/panel/occupation_panel.csv,ipums_pop_2018,float64,306,306,858675.3333333334,"Number of wage earners, 2017-19 (pooled ACS)"
-data/panel/occupation_panel.csv,ipums_demo_edufemale_2018,float64,306,306,0.20619469191991577,"Share of hours by college women workers, 2017-19 (pooled ACS)"
-data/panel/occupation_panel.csv,ipums_demo_edumale_2018,float64,306,306,0.5751808108884998,"Share of hours by college men workers, 2017-19 (pooled ACS)"
-data/panel/occupation_panel.csv,ipums_demo_lowfemale_2018,float64,306,306,0.06289019686037485,"Share of hours by non-college women workers, 2017-19 (pooled ACS)"
-data/panel/occupation_panel.csv,ipums_demo_lowmale_2018,float64,306,306,0.15573430033120964,"Share of hours by non-college men workers, 2017-19 (pooled ACS)"
-data/panel/occupation_panel.csv,p5_hrwage_1980,float64,306,306,6.427183453663045,"Hourly wage at percentile 5, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p10_hrwage_1980,float64,306,306,9.097270315882291,"Hourly wage at percentile 10, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p15_hrwage_1980,float64,306,306,10.948736933213748,"Hourly wage at percentile 15, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p20_hrwage_1980,float64,306,306,12.667932409563994,"Hourly wage at percentile 20, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p25_hrwage_1980,float64,306,306,14.13936878652197,"Hourly wage at percentile 25, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p30_hrwage_1980,float64,306,306,15.057189046471844,"Hourly wage at percentile 30, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p35_hrwage_1980,float64,306,306,16.381691881427383,"Hourly wage at percentile 35, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p40_hrwage_1980,float64,306,306,17.344966670485956,"Hourly wage at percentile 40, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p45_hrwage_1980,float64,306,306,18.30703736605821,"Hourly wage at percentile 45, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p50_hrwage_1980,float64,306,306,19.753153643132396,"Hourly wage at percentile 50, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p55_hrwage_1980,float64,306,306,20.981328999182075,"Hourly wage at percentile 55, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p60_hrwage_1980,float64,306,306,22.245627159821456,"Hourly wage at percentile 60, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p65_hrwage_1980,float64,306,306,23.618954287082925,"Hourly wage at percentile 65, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p70_hrwage_1980,float64,306,306,25.051164982954553,"Hourly wage at percentile 70, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p75_hrwage_1980,float64,306,306,27.253795996150103,"Hourly wage at percentile 75, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p80_hrwage_1980,float64,306,306,29.166584505852125,"Hourly wage at percentile 80, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p85_hrwage_1980,float64,306,306,32.114511161891706,"Hourly wage at percentile 85, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p90_hrwage_1980,float64,306,306,36.395732446596476,"Hourly wage at percentile 90, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p95_hrwage_1980,float64,306,306,45.35920504103424,"Hourly wage at percentile 95, 1980, 2007 dollars"
-data/panel/occupation_panel.csv,p5_hrwage_2018,float64,306,306,14.526528260277473,"Hourly wage at percentile 5, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,p10_hrwage_2018,float64,306,306,20.431920643465574,"Hourly wage at percentile 10, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,p15_hrwage_2018,float64,306,306,24.765964416321907,"Hourly wage at percentile 15, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,p20_hrwage_2018,float64,306,306,28.604688900851805,"Hourly wage at percentile 20, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,p25_hrwage_2018,float64,306,306,32.69107302954492,"Hourly wage at percentile 25, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,p30_hrwage_2018,float64,306,306,36.32341447727213,"Hourly wage at percentile 30, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,p35_hrwage_2018,float64,306,306,40.1829406729146,"Hourly wage at percentile 35, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,p40_hrwage_2018,float64,306,306,43.42577448160595,"Hourly wage at percentile 40, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,p45_hrwage_2018,float64,306,306,48.08107382211137,"Hourly wage at percentile 45, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,p50_hrwage_2018,float64,306,306,51.88534093906165,"Hourly wage at percentile 50, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,p55_hrwage_2018,float64,306,306,56.664526584544525,"Hourly wage at percentile 55, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,p60_hrwage_2018,float64,306,306,63.44674843091778,"Hourly wage at percentile 60, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,p65_hrwage_2018,float64,306,306,71.27356959758087,"Hourly wage at percentile 65, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,p70_hrwage_2018,float64,306,306,81.99272104918606,"Hourly wage at percentile 70, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,p75_hrwage_2018,float64,306,306,87.0433232986499,"Hourly wage at percentile 75, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,p80_hrwage_2018,float64,306,306,94.95635268943624,"Hourly wage at percentile 80, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,p85_hrwage_2018,float64,306,306,102.97688004306647,"Hourly wage at percentile 85, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,p90_hrwage_2018,float64,306,306,106.59053736394186,"Hourly wage at percentile 90, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,p95_hrwage_2018,float64,306,306,128.72110005383308,"Hourly wage at percentile 95, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_panel.csv,change_young_share,float64,306,306,-0.1896828310608562,Change in the share of hours by workers aged 16 to 34
-data/panel/occupation_panel.csv,change_female_share,float64,306,306,0.0432008157861104,Change in the share of hours by women
-data/panel/occupation_panel.csv,change_grad_share,float64,306,306,0.12937510848883496,Change in the share of hours by workers with a graduate degree
-data/panel/occupation_panel.csv,change_yrschool,float64,306,306,2.191598284490752,"Change in mean years of schooling, hours-weighted"
-data/panel/occupation_panel.csv,ipums_young_16_34_1980,float64,306,306,0.27090531523930667,"Share of hours by workers aged 16 to 34, 1980"
-data/panel/occupation_panel.csv,ipums_young_16_34_2018,float64,306,306,0.08122248417845046,"Share of hours by workers aged 16 to 34, 2017-19 (pooled ACS)"
-data/panel/occupation_panel.csv,ipums_grad_1980,float64,306,306,0.2191723753713367,"Share of hours by workers with a graduate degree, 1980"
-data/panel/occupation_panel.csv,ipums_grad_2018,float64,306,306,0.34854748386017165,"Share of hours by workers with a graduate degree, 2017-19 (pooled ACS)"
-data/panel/occupation_panel.csv,ipums_yrschool_1980,float64,306,306,13.881186304677588,"Mean years of schooling, hours-weighted, 1980"
-data/panel/occupation_panel.csv,ipums_yrschool_2018,float64,306,306,16.07278458916834,"Mean years of schooling, hours-weighted, 2017-19 (pooled ACS)"
-data/panel/occupation_panel.csv,full_replacement,int64,306,306,0,"1 for the 20 occupations where a sizable share of jobs were fully automated, with workers directly displaced by automation technologies that did not use their skills or input (Table 3; list in data/full_automation_occupations.csv)"
-data/panel/occupation_group_panel.csv,occ1990dd_18,float64,1223,1223,4.0,"Census occupation: occ1990dd, 2018 vintage (Autor et al. 2024), 306 occupations"
-data/panel/occupation_group_panel.csv,occ_title,str,1223,1223,Chief executives,Census occupation title
-data/panel/occupation_group_panel.csv,broad_category,str,1223,1223,Management & Business,Seven broad occupation groups
-data/panel/occupation_group_panel.csv,mgroup,str,1223,1223,college_men,Demographic cell: men or women x college or non-college
-data/panel/occupation_group_panel.csv,ipums_pop_1980,float64,1223,1223,11700.0,Number of wage earners in 1980 (regression weight)
-data/panel/occupation_group_panel.csv,agg_pop_1980,float64,1223,1223,45080.0,Occupation total of 1980 wage earners
-data/panel/occupation_group_panel.csv,inner_core_wp,float64,1223,1223,0.01341330116692126,Core exposure to past automation under this version
-data/panel/occupation_group_panel.csv,inner_peri_wp,float64,1223,1223,0.057183593138088795,Peripheral exposure to past automation under this version
-data/panel/occupation_group_panel.csv,icoh_bea21_vadded_87_16,float64,1223,1223,0.0,"Sectoral demand shifter: change in log value added 1987-2016 across 21 BEA industries, at 1980 industry mix"
-data/panel/occupation_group_panel.csv,trade_shock_1980,float64,1223,1223,0.0,"Exposure to Chinese import competition, 1991-2014, at 1980 industry mix"
-data/panel/occupation_group_panel.csv,ipums_sector_manufacturing_1980,float64,1223,1223,0.0,1980 share of hours in manufacturing
-data/panel/occupation_group_panel.csv,high_skill_service_1980,float64,1223,1223,0.0,1980 share of hours in high-skill services
-data/panel/occupation_group_panel.csv,ipums_demo_edufemale_1980,float64,1219,1223,0.0,"Share of hours by college women workers, 1980"
-data/panel/occupation_group_panel.csv,ipums_demo_edumale_1980,float64,1219,1223,1.0,"Share of hours by college men workers, 1980"
-data/panel/occupation_group_panel.csv,ipums_demo_lowfemale_1980,float64,1219,1223,0.0,"Share of hours by non-college women workers, 1980"
-data/panel/occupation_group_panel.csv,ipums_demo_lowmale_1980,float64,1219,1223,0.0,"Share of hours by non-college men workers, 1980"
-data/panel/occupation_group_panel.csv,change_wage,float64,1196,1223,0.889159809142801,"Change in the log of the mean hourly wage, 1980 to 2017-19"
-data/panel/occupation_group_panel.csv,change_cell_p75,float64,1196,1223,1.0210842616458895,Change in the log hourly wage at percentile 75 within the cell
-data/panel/occupation_group_panel.csv,change_var_lnwage,float64,1187,1223,0.07831943780464257,Change in the variance of log hourly wages
-data/panel/occupation_group_panel.csv,change_var_lnwage_res,float64,1187,1223,0.08711782652900024,Change in the variance of residual log hourly wages (net of demographic characteristics)
-data/panel/occupation_group_panel.csv,change_hours,float64,1196,1223,3.8419883566391384,Change in log annual hours
-data/panel/occupation_group_panel.csv,change_occ_pop,float64,1169,1223,0.8913862708978204,Change in log private-sector wage and salary employment
-data/panel/occupation_group_panel.csv,change_cell_p10,float64,1196,1223,0.688694293991742,Change in the log hourly wage at percentile 10 within the cell
-data/panel/occupation_group_panel.csv,change_cell_p25,float64,1196,1223,0.801648212505214,Change in the log hourly wage at percentile 25 within the cell
-data/panel/occupation_group_panel.csv,change_cell_p30,float64,1196,1223,0.7909720410155869,Change in the log hourly wage at percentile 30 within the cell
-data/panel/occupation_group_panel.csv,change_cell_p50,float64,1196,1223,0.8852232090754977,Change in the log hourly wage at percentile 50 within the cell
-data/panel/occupation_group_panel.csv,change_cell_p70,float64,1196,1223,1.0113413336872799,Change in the log hourly wage at percentile 70 within the cell
-data/panel/occupation_group_panel.csv,change_cell_p90,float64,1196,1223,0.9296637653482369,Change in the log hourly wage at percentile 90 within the cell
-data/panel/occupation_group_panel.csv,change_cell_wrel_p10,float64,1196,1223,-0.10227774702384496,Change in the log hourly wage at percentile 10 within the cell minus the change at the cell's 30th
-data/panel/occupation_group_panel.csv,change_cell_wrel_p50,float64,1196,1223,0.09425116805991074,Change in the log hourly wage at percentile 50 within the cell minus the change at the cell's 30th
-data/panel/occupation_group_panel.csv,change_cell_wrel_p70,float64,1196,1223,0.22036929267169292,Change in the log hourly wage at percentile 70 within the cell minus the change at the cell's 30th
-data/panel/occupation_group_panel.csv,change_cell_wrel_p90,float64,1196,1223,0.13869172433264998,Change in the log hourly wage at percentile 90 within the cell minus the change at the cell's 30th
-data/panel/occupation_group_panel.csv,ipums_hrwage_1980,float64,1219,1223,27.525074047978837,"Mean hourly wage, 1980, 2007 dollars"
-data/panel/occupation_group_panel.csv,ipums_hrwage_2018,float64,1199,1223,66.97083204273228,"Mean hourly wage, 2017-19 (pooled ACS), 2007 dollars"
-data/panel/occupation_group_panel.csv,ipums_var_lnhrwage_1980,float64,1211,1223,0.3444701467701655,"Variance of log hourly wages, 1980"
-data/panel/occupation_group_panel.csv,ipums_var_lnhrwage_2018,float64,1195,1223,0.4227895845748081,"Variance of log hourly wages, 2017-19 (pooled ACS)"
-data/panel/occupation_group_panel.csv,ipums_var_lnhrwage_res_1980,float64,1211,1223,0.31505882606432584,"Variance of residual log hourly wages, 1980"
-data/panel/occupation_group_panel.csv,ipums_var_lnhrwage_res_2018,float64,1195,1223,0.4021766525933261,"Variance of residual log hourly wages, 2017-19 (pooled ACS)"
-data/panel/occupation_group_panel.csv,ipums_whours_1980,float64,1219,1223,25448400.0,"Annual hours worked by wage earners, 1980"
-data/panel/occupation_group_panel.csv,ipums_whours_2018,float64,1199,1223,1186355437.8333333,"Annual hours worked by wage earners, 2017-19 (pooled ACS)"
-data/panel/occupation_group_panel.csv,ipums_emppriv_1980,float64,1223,1223,0.0,"Private-sector wage and salary employment, 1980"
-data/panel/occupation_group_panel.csv,ipums_emppriv_2018,float64,1200,1223,435293.3333333333,"Private-sector wage and salary employment, 2017-19 (pooled ACS)"
-data/panel/occupation_group_panel.csv,change_emppaid,float64,1194,1223,3.718369170373675,Change in log paid employment (private and public wage and salary)
-data/panel/occupation_group_panel.csv,change_empraw,float64,1199,1223,3.9601551172242857,Change in log employment (all employed but unpaid family workers)
-data/panel/occupation_group_panel.csv,change_participation,float64,1200,1223,-0.007198999217898017,Change in participation: employed / (employed + unemployed + not in the labor force)
-data/panel/occupation_group_panel.csv,change_wage_res,float64,1196,1223,0.7752181246709355,Change in the log mean residual hourly wage
-data/panel/occupation_group_panel.csv,change_wage_ft,float64,1194,1223,0.8909392588230531,Change in the log mean hourly wage of full-time full-year workers
-data/panel/occupation_group_panel.csv,change_var_lnwage_ft,float64,1178,1223,0.10088531342818452,Change in the variance of log hourly wages of full-time full-year workers
-data/panel/occupation_group_panel.csv,change_wkwage,float64,1196,1223,0.9824467656815532,Change in the log mean weekly wage
-data/panel/occupation_group_panel.csv,full_replacement,int64,1223,1223,0,"1 for the 20 occupations where a sizable share of jobs were fully automated, with workers directly displaced by automation technologies that did not use their skills or input (Table 3; list in data/full_automation_occupations.csv)"
-data/full_automation_occupations.csv,occ1990dd_18,int64,20,20,315,"Census occupation: occ1990dd, 2018 vintage (Autor et al. 2024), 306 occupations"
-data/full_automation_occupations.csv,occupation,str,20,20,Word processors and typists,Census occupation title
-data/full_automation_occupations.csv,work_now_done_by,str,20,20,end users,"How the work of the displaced jobs is now done, as the model describes it: by autonomous systems, by end users, by workers with other skills, or by a substitute product"
-data/full_automation_occupations.csv,technology,str,20,20,Personal computers with word-processing software and office printers,"The technology that displaced a sizable share of the occupation's jobs, in the model's words"
 analysis/output/estimates/outcomes.csv,panel,str,20,20,occ_var,occ_var: 306 occupations; grp: occupation x gender x college cells
 analysis/output/estimates/outcomes.csv,outcome,str,20,20,change_var_lnwage,"Dependent variable: a column of the panel files (change_var_lnwage, change_wage, change_cell_p75, change_occ_pop)"
 analysis/output/estimates/outcomes.csv,spec,str,20,20,C1,Controls: C1 none; C2 + sectoral demand; C3 + China imports; C4 + 1980 manufacturing and high-skill service shares
@@ -305,7 +246,7 @@ analysis/output/estimates/outcomes.csv,b_core,float64,20,20,-0.1118130131729801,
 analysis/output/estimates/outcomes.csv,se_core,float64,20,20,0.0397071207430799,"Standard error of b_core: robust (HC1) in the occupation panel, clustered by occupation in the cell panel"
 analysis/output/estimates/outcomes.csv,p_core,float64,20,20,0.0048634201270574,p-value of b_core
 analysis/output/estimates/outcomes.csv,b_peri,float64,20,20,0.1545155405881234,Coefficient on peripheral exposure to past automation (per unit of exposure)
-analysis/output/estimates/outcomes.csv,se_peri,float64,20,20,0.0449372835717921,Robust standard error of b_peri
+analysis/output/estimates/outcomes.csv,se_peri,float64,20,20,0.0449372835717921,"Standard error of b_peri: robust (HC1) in the occupation panel, clustered by occupation in the cell panel"
 analysis/output/estimates/outcomes.csv,p_peri,float64,20,20,0.000585009472756,p-value of b_peri
 analysis/output/estimates/outcomes.csv,r2,float64,20,20,0.1501162769150004,R-squared
 analysis/output/estimates/outcomes.csv,n,int64,20,20,306,Number of observations
@@ -313,29 +254,29 @@ analysis/output/estimates/outcomes_full_replacement.csv,panel,str,20,20,occ_var,
 analysis/output/estimates/outcomes_full_replacement.csv,outcome,str,20,20,change_var_lnwage,"Dependent variable: a column of the panel files (change_var_lnwage, change_wage, change_cell_p75, change_occ_pop)"
 analysis/output/estimates/outcomes_full_replacement.csv,spec,str,20,20,C1,Controls: C1 none; C2 + sectoral demand; C3 + China imports; C4 + 1980 manufacturing and high-skill service shares
 analysis/output/estimates/outcomes_full_replacement.csv,b_fr,float64,20,20,0.0256816483112193,Coefficient on the full-automation indicator (full_replacement = 1); core and peripheral exposure enter as (1 - full_replacement) x exposure
-analysis/output/estimates/outcomes_full_replacement.csv,se_fr,float64,20,20,0.0271530844258802,Robust standard error of b_fr
+analysis/output/estimates/outcomes_full_replacement.csv,se_fr,float64,20,20,0.0271530844258802,"Standard error of b_fr: robust (HC1) in the occupation panel, clustered by occupation in the cell panel"
 analysis/output/estimates/outcomes_full_replacement.csv,p_fr,float64,20,20,0.3442457008603827,p-value of b_fr
 analysis/output/estimates/outcomes_full_replacement.csv,b_core,float64,20,20,-0.1163272091992934,Coefficient on core exposure to past automation (per unit of exposure)
 analysis/output/estimates/outcomes_full_replacement.csv,se_core,float64,20,20,0.0432511828107581,"Standard error of b_core: robust (HC1) in the occupation panel, clustered by occupation in the cell panel"
 analysis/output/estimates/outcomes_full_replacement.csv,p_core,float64,20,20,0.0071543518720075,p-value of b_core
 analysis/output/estimates/outcomes_full_replacement.csv,b_peri,float64,20,20,0.1493587346616393,Coefficient on peripheral exposure to past automation (per unit of exposure)
-analysis/output/estimates/outcomes_full_replacement.csv,se_peri,float64,20,20,0.0505776112938547,Robust standard error of b_peri
+analysis/output/estimates/outcomes_full_replacement.csv,se_peri,float64,20,20,0.0505776112938547,"Standard error of b_peri: robust (HC1) in the occupation panel, clustered by occupation in the cell panel"
 analysis/output/estimates/outcomes_full_replacement.csv,p_peri,float64,20,20,0.0031464052157964,p-value of b_peri
 analysis/output/estimates/outcomes_full_replacement.csv,n,int64,20,20,306,Number of observations
 analysis/output/estimates/wage_profiles.csv,spec,str,76,76,C1,Controls: C1 none; C2 + sectoral demand; C3 + China imports; C4 + 1980 manufacturing and high-skill service shares
 analysis/output/estimates/wage_profiles.csv,percentile,int64,76,76,5,Percentile of the occupation's hourly wage distribution
 analysis/output/estimates/wage_profiles.csv,b_core,float64,76,76,-0.0804152574503445,Coefficient on core exposure to past automation (per unit of exposure)
-analysis/output/estimates/wage_profiles.csv,se_core,float64,76,76,0.0655108282121288,"Standard error of b_core: robust (HC1) in the occupation panel, clustered by occupation in the cell panel"
+analysis/output/estimates/wage_profiles.csv,se_core,float64,76,76,0.0655108282121288,Robust (HC1) standard error of b_core (306 occupations)
 analysis/output/estimates/wage_profiles.csv,p_core,float64,76,76,0.219630617506002,p-value of b_core
 analysis/output/estimates/wage_profiles.csv,b_peri,float64,76,76,-0.1738120267297178,Coefficient on peripheral exposure to past automation (per unit of exposure)
-analysis/output/estimates/wage_profiles.csv,se_peri,float64,76,76,0.0984975766415692,Robust standard error of b_peri
+analysis/output/estimates/wage_profiles.csv,se_peri,float64,76,76,0.0984975766415692,Robust (HC1) standard error of b_peri (306 occupations)
 analysis/output/estimates/wage_profiles.csv,p_peri,float64,76,76,0.0776255465709305,p-value of b_peri
 analysis/output/estimates/wage_profiles.csv,n,int64,76,76,306,Number of observations
 analysis/output/estimates/wage_gap_p95_p5.csv,spec,str,2,2,C1,Controls: C1 none; C2 + sectoral demand; C3 + China imports; C4 + 1980 manufacturing and high-skill service shares
 analysis/output/estimates/wage_gap_p95_p5.csv,b_core,float64,2,2,-0.3843603564803253,Coefficient on core exposure to past automation (per unit of exposure)
-analysis/output/estimates/wage_gap_p95_p5.csv,se_core,float64,2,2,0.1062293087614346,"Standard error of b_core: robust (HC1) in the occupation panel, clustered by occupation in the cell panel"
+analysis/output/estimates/wage_gap_p95_p5.csv,se_core,float64,2,2,0.1062293087614346,Robust (HC1) standard error of b_core (306 occupations)
 analysis/output/estimates/wage_gap_p95_p5.csv,p_core,float64,2,2,0.0002966432390764,p-value of b_core
 analysis/output/estimates/wage_gap_p95_p5.csv,b_peri,float64,2,2,0.5688785147927763,Coefficient on peripheral exposure to past automation (per unit of exposure)
-analysis/output/estimates/wage_gap_p95_p5.csv,se_peri,float64,2,2,0.1452046117303336,Robust standard error of b_peri
+analysis/output/estimates/wage_gap_p95_p5.csv,se_peri,float64,2,2,0.1452046117303336,Robust (HC1) standard error of b_peri (306 occupations)
 analysis/output/estimates/wage_gap_p95_p5.csv,p_peri,float64,2,2,8.93712968676e-05,p-value of b_peri
 analysis/output/estimates/wage_gap_p95_p5.csv,n,int64,2,2,306,Number of observations

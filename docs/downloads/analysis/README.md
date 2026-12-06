@@ -1,7 +1,7 @@
 # Reproducing the main text
 
 The code in this folder reproduces every table and figure in the main text of the paper from the data
-in `../data/`. Its output is already in `output/`.
+in `../measure/` and `../data/`. Its output is already in `output/`.
 
 ## Run
 
@@ -25,7 +25,7 @@ python3 main_text.py         # Tables 1 and 4, Figures 8 to 18 (reads the estima
 | Table 2 | `tables/table2_outcomes.tex`; estimates in `estimates/outcomes.csv` | `main_text.do` |
 | Table 3 | `tables/table3_outcomes_full_automation.tex`; estimates in `estimates/outcomes_full_replacement.csv` | `main_text.do` |
 | Table 4 | `tables/table4_technologies_ai.tex` | `main_text.py` |
-| Figure 8 | `figures/figure08_coreness_examples.tex` (TikZ) | `main_text.py` |
+| Figure 8 | `figures/figure08_coreness_examples.tex` (tcolorbox) | `main_text.py` |
 | Figure 9 | `figures/figure09_occupation_map.pdf` | `main_text.py` |
 | Figure 10 | `figures/figure10_occupation_map_core_periph.pdf` | `main_text.py` |
 | Figure 11 | `figures/figure11a_core_periph_robotics_equipment.pdf`, `figure11b_core_periph_software.pdf` | `main_text.py` |
@@ -39,17 +39,19 @@ python3 main_text.py         # Tables 1 and 4, Figures 8 to 18 (reads the estima
 
 - `estimates/wage_gap_p95_p5.csv` gives the change in the 95th minus the 5th percentile of log wages. The text
   quotes it with Figure 13.
-- Figure 7 is not reproduced. It is a typeset illustration of the model's answer for software developers,
-  and the reasons are in `data/tasks/coreness_tasks.csv`.
-- The tables are `tabular` environments, and they need the `booktabs` package. Figure 8 needs TikZ.
+- Figure 7 is not reproduced. It is a typeset illustration of the model's answer for software developers;
+  the full replication package has the answer (`measure/examples/`).
+- Tables 2 and 3 are `tabular` environments; they need the `booktabs` and `amssymb` packages. Tables 1 and 4 are the
+  rows of a table, to be placed in a `tabular` with five columns. Figure 8 is a `tcbraster` of `tcolorbox`
+  (libraries `raster` and `skins`) and needs `xcolor`.
 
 ## How the estimates are made
 
 **Outcomes and samples**
 
 - Outcomes are long differences from the 1980 Census to the pooled 2017–19 ACS.
-- The panels are `data/panel/occupation_panel.csv` (306 Census occupations) and
-  `occupation_group_panel.csv` (occupation × gender × college cells).
+- The panels are `data/panel/occ_level.csv` (306 Census occupations) and
+  `data/panel/occ_group.csv` (occupation × gender × college cells).
 - The regressors are core and peripheral exposure to the automation of 1980–2020 (robotics, dedicated
   equipment, specialized software): `inner_core_wp` and `inner_peri_wp`.
 
@@ -66,7 +68,8 @@ python3 main_text.py         # Tables 1 and 4, Figures 8 to 18 (reads the estima
 
 **Table 3**
 
-- It adds an indicator for the 20 fully automated occupations (`full_replacement`).
+- It adds an indicator for the 20 fully automated occupations (`full_replacement`): those the model codes
+  DIRECT DISPLACEMENT in both passes of `measure/full_automation.csv`. `main_text.do` builds it.
 - Core and peripheral exposure enter only for the other occupations.
 
 ## Inputs for the occupation maps
@@ -82,6 +85,6 @@ python3 main_text.py         # Tables 1 and 4, Figures 8 to 18 (reads the estima
 
 ## Checks
 
-`main_text.py` rebuilds every occupation's exposure from the task files and checks it against
-`data/exposure/onet_occupation_exposure.csv`. `main_text.do` checks the full-automation indicator in the panels
-against `data/full_automation_occupations.csv`.
+`main_text.py` rebuilds every occupation's exposure from the task files (`measure/onet_tasks.csv`,
+`measure/task_measures.csv`) and checks it against `data/exposure/onet_occupation_exposure.csv`. `main_text.do`
+checks that the 20 fully automated occupations are all in both panels.
