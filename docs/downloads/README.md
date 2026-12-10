@@ -3,7 +3,7 @@
 Tianyu Fan (Princeton) and Pascual Restrepo (Yale). Companion data to
 "A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All?"
 
-Version 1.1.
+Version 1.2.
 
 
 This release is the part of the full replication package that the paper's main text uses. The files under
@@ -116,7 +116,7 @@ Steven Ruggles, Sarah Flood, Matthew Sobek, Daniel Backman, Grace Cooper, Julia 
 
 Please cite the paper:
 
-Fan, Tianyu, and Pascual Restrepo (2026). “A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All?” Working paper.
+Fan, Tianyu, and Pascual Restrepo (2026). “A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All?” NBER Working Paper No. 36136.
 
 ## Contact
 

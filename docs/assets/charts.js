@@ -1,11 +1,13 @@
-// Shared chart: wage-change coefficients by percentile, core and peripheral exposure in one plot.
+// Shared chart: wage-change coefficients by percentile, core and peripheral exposure in one plot
+// (opt.series: other [key, color, name] lines, e.g. average exposure alone).
 const PAcharts = {
   profile(root, rows, opt = {}) {
     root.replaceChildren();
     const W = root.clientWidth || 760, H = opt.height || Math.min(420, Math.max(300, W * 0.5)), m = { t: 14, r: 200, b: 42, l: 56 };
     if (W < 560) m.r = 16;
     const x = d3.scaleLinear().domain([5, 95]).range([m.l, W - m.r]);
-    const ext = opt.ydomain || d3.extent(rows.flatMap((r) => ["core", "peri"].flatMap((k) => [r["b_" + k] - 1.96 * r["se_" + k], r["b_" + k] + 1.96 * r["se_" + k]])));
+    const S = opt.series || [["core", PA.css("--core"), "Core: commoditization"], ["peri", PA.css("--peri"), "Periphery: winner-take-all"]];
+    const ext = opt.ydomain || d3.extent(rows.flatMap((r) => S.map((s) => s[0]).flatMap((k) => [r["b_" + k] - 1.96 * r["se_" + k], r["b_" + k] + 1.96 * r["se_" + k]])));
     const y = d3.scaleLinear().domain([Math.min(0, ext[0]), Math.max(0, ext[1])]).nice().range([H - m.b, m.t]);
     const svg = d3.select(root).append("svg").attr("width", W).attr("height", H).attr("role", "img")
       .attr("aria-label", opt.aria || "Change in log wages by percentile of the occupation's wage distribution, per unit of core and of peripheral exposure");
@@ -15,7 +17,6 @@ const PAcharts = {
     svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSizeOuter(0));
     svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 6).attr("text-anchor", "middle").attr("font-size", 13).text(`Percentile of the ${opt.unit || "occupation"}'s wage distribution`);
     svg.append("text").attr("transform", `translate(14,${(m.t + H - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").attr("font-size", 13).text(opt.ylabel || "Change in log wage per unit of exposure");
-    const S = [["core", PA.css("--core"), "Core: commoditization"], ["peri", PA.css("--peri"), "Periphery: winner-take-all"]];
     const surface = PA.css("--surface");
     for (const [k, color, name] of S) {
       const area = d3.area().x((r) => x(r.percentile)).y0((r) => y(r["b_" + k] - 1.96 * r["se_" + k])).y1((r) => y(r["b_" + k] + 1.96 * r["se_" + k]));
@@ -36,10 +37,10 @@ const PAcharts = {
       })
       .on("pointerleave", () => { cross.attr("opacity", 0); PA.untip(); });
   },
-  legend(root) {
+  legend(root, items = [["--core", "Core exposure → commoditization"], ["--peri", "Peripheral exposure → winner-take-all"]]) {
     root.replaceChildren();
     root.className = "legend";
-    for (const [c, l] of [["--core", "Core exposure → commoditization"], ["--peri", "Peripheral exposure → winner-take-all"]]) {
+    for (const [c, l] of items) {
       const k = PA.el("span", { class: "key" }); const sw = PA.el("span", { class: "sw line" }); sw.style.background = `var(${c})`; k.append(sw, l); root.appendChild(k);
     }
     root.appendChild(PA.el("span", { class: "muted" }, "Bands: pointwise 95% confidence intervals."));

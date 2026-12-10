@@ -69,7 +69,7 @@
   "path": "analysis/",
   "rows": null,
   "columns": null,
-  "bytes": 3122804
+  "bytes": 3122809
  },
  {
   "path": "measure/prompts/coreness_prompt.md",

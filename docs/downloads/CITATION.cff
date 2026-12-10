@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use these data, please cite the paper."
 title: "A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All? (data release)"
-version: "1.1"
+version: "1.2"
 authors:
   - family-names: Fan
     given-names: Tianyu
@@ -21,3 +21,8 @@ preferred-citation:
     - family-names: Restrepo
       given-names: Pascual
   year: 2026
+  institution:
+    name: National Bureau of Economic Research
+  collection-title: NBER Working Paper Series
+  number: "36136"
+  url: "https://www.nber.org/papers/w36136"

@@ -5,35 +5,47 @@
   if (meta && meta.paper_url) pr.appendChild(PA.el("a", { href: meta.paper_url }, "The paper"));
   else pr.textContent = "The paper: working paper, coming soon";
   const SPECS = [["C1", "None"], ["C2", "+ Sectoral demand"], ["C3", "+ China imports"], ["C4", "+ Manufacturing & high-skill services"]];
-  const state = { spec: "C4", fr: "all" };   // opens on all controls, the paper's column (4)
+  const state = { spec: "C4", fr: "all", exp: "cp" };   // opens on all controls, the paper's column (4)
   const all = () => { profiles(); coefs(); };
   PA.seg(document.getElementById("seg-spec"), SPECS, state.spec, (v) => { state.spec = v; all(); });
+  // Core and peripheral exposure entered together, or average exposure entered alone (same regressions otherwise).
+  PA.seg(document.getElementById("seg-exp"), [["cp", "Core and periphery"], ["avg", "Average alone"]], state.exp, (v) => { state.exp = v; profiles(); });
   PA.seg(document.getElementById("seg-fr"), [["all", "Not separated"], ["fr", "Controlled for"]], state.fr, (v) => { state.fr = v; coefs(); });
-  PAcharts.legend(document.getElementById("legend"));
 
   // ---------------------------------------------------------------- profiles
   function profiles() {
     // The occupation-level profiles of the paper's Figures 13 and 14 (changes in log wage levels).
     const rows = res.quantile.filter((r) => r.spec === state.spec).map((r) => ({ ...r }));
     rows.sort((a, b) => a.percentile - b.percentile);
-    const ydomain = d3.extent(res.quantile.flatMap((r) => ["core", "peri"].flatMap((k) => [r["b_" + k] - 1.96 * r["se_" + k], r["b_" + k] + 1.96 * r["se_" + k]])));
-    PAcharts.profile(document.getElementById("profile"), rows, { ydomain, unit: "occupation" });
+    const avg = state.exp === "avg";
+    // One scale for every control set and both views, so switching to average exposure shows the lines collapse.
+    const ydomain = d3.extent(res.quantile.flatMap((r) => ["core", "peri", "avg"].flatMap((k) => [r["b_" + k] - 1.96 * r["se_" + k], r["b_" + k] + 1.96 * r["se_" + k]])));
+    const series = avg ? [["avg", PA.css("--muted"), "Average exposure alone"]] : undefined;
+    PAcharts.legend(document.getElementById("legend"), avg ? [["--muted", "Average exposure, entered alone"]] : undefined);
+    PAcharts.profile(document.getElementById("profile"), rows, { ydomain, unit: "occupation", series,
+      aria: avg ? "Change in log wages by percentile of the occupation's wage distribution, per unit of average exposure" : undefined });
     // The same estimates as a table, for screen readers and for anyone who wants the numbers.
     const tb = document.getElementById("profile-table"); tb.replaceChildren();
     const hr = document.createElement("tr");
-    for (const h of ["Percentile", "Core exposure", "(SE)", "Peripheral exposure", "(SE)"]) hr.appendChild(PA.el("th", h === "Percentile" ? {} : { class: "num" }, h));
+    const heads = avg ? ["Percentile", "Average exposure", "(SE)"] : ["Percentile", "Core exposure", "(SE)", "Peripheral exposure", "(SE)"];
+    for (const h of heads) hr.appendChild(PA.el("th", h === "Percentile" ? {} : { class: "num" }, h));
     tb.appendChild(hr);
     for (const r of rows) {
       const tr = document.createElement("tr");
       tr.appendChild(PA.el("td", {}, r.percentile + "th"));
-      for (const v of [r.b_core, r.se_core, r.b_peri, r.se_peri]) tr.appendChild(PA.el("td", { class: "num" }, v.toFixed(3)));
+      for (const v of (avg ? [r.b_avg, r.se_avg] : [r.b_core, r.se_core, r.b_peri, r.se_peri])) tr.appendChild(PA.el("td", { class: "num" }, v.toFixed(3)));
       tb.appendChild(tr);
     }
     const at = (p) => rows.find((r) => r.percentile === p);
     const lp = (v) => `${v >= 0 ? "+" : "−"}${Math.abs(100 * v).toFixed(0)}`;
-    const pair = (k) => `${lp(at(5)["b_" + k])} log points at the 5th percentile and ${lp(at(95)["b_" + k])} at the 95th`;
-    document.getElementById("claim").textContent =
-      `Commoditization: one unit of core exposure goes with a wage change of ${pair("core")}, relative to occupations with none. Winner-take-all: one unit of peripheral exposure, ${pair("peri")}.`;
+    const b = (k, p) => lp(at(p)["b_" + k]);
+    document.getElementById("claim").textContent = avg
+      ? `Average exposure alone: ${b("avg", 5)} log points at the 5th percentile, ${b("avg", 95)} at the 95th. Nearly flat: it hides both forces.`
+      : `Full core exposure: ${b("core", 5)} log points at the 5th percentile, ${b("core", 95)} at the 95th. Full peripheral exposure: ${b("peri", 5)} and ${b("peri", 95)}.`;
+    document.getElementById("profile-note").textContent = (avg
+      ? "Coefficients from regressions of the change in the log hourly wage at each percentile on average exposure to 1980–2020 automation (robots, equipment, software; no AI), entered alone. A job with every task exposed has average exposure 1. "
+      : "Coefficients from regressions of the change in the log hourly wage at each percentile on core and peripheral exposure to 1980–2020 automation (robots, equipment, software; no AI), entered together. A job with every task exposed has the two averaging 1. ")
+      + "306 occupations weighted by 1980 wage earners; robust standard errors.";
   }
 
   // ---------------------------------------------------------------- outcomes

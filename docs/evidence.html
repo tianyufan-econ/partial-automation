@@ -28,15 +28,16 @@
 </head>
 <body>
 <main>
-  <h1 class="long">Where automation reached the core, wage gaps inside jobs narrowed. Where it reached the periphery, they widened.</h1>
-  <p class="lede">Comparisons across 306 occupations from 1980 to 2017–19, with controls for other shocks. The paper reads them as the two regimes at work:
+  <h1 class="long">Automating the core narrowed pay gaps within jobs. Automating the periphery widened them.</h1>
+  <p class="lede">306 occupations, 1980 to 2017–19, with controls for other shocks.
     <span class="rgs"><span class="rg core">Core → commoditization</span> <span class="rg peri">Periphery → winner-take-all</span></span></p>
-  <p class="small" style="max-width:64ch;margin:0 0 6px">Two caveats: they show wage changes relative to other jobs, not whether anyone's real pay fell, and they compare everyone working in a job, not the same workers over time.</p>
+  <p class="small" style="max-width:64ch;margin:0 0 6px">Changes are relative to other jobs, not cuts in real pay, and cover everyone in a job, not the same workers over time.</p>
   <p class="small linkrow" id="evid-links" style="margin-top:6px"><a href="methods.html">How the measures are made</a> <a href="data.html">Data and estimates</a> <span id="paper-ref"></span></p>
 
   <h2 id="profiles" style="margin-top:32px">Wages along the distribution within occupations</h2>
   <div class="controls">
     <span><span class="ctl-label">Controls</span><span id="seg-spec"></span></span>
+    <span><span class="ctl-label">Exposure</span><span id="seg-exp"></span></span>
   </div>
   <p class="fig-claim" id="claim" style="max-width:64ch;margin:14px 0 12px"></p>
   <div class="card">
@@ -45,9 +46,8 @@
   </div>
   <details class="small" style="margin-top:6px"><summary>The numbers in this chart</summary>
     <div class="table-wrap" style="margin-top:8px"><table class="data" id="profile-table"></table></div></details>
-  <p class="note" id="profile-note">Each point is the coefficient on core or peripheral exposure to the automation of 1980–2020 (robots, equipment, software; no AI), entered together, in a regression of the change
-    in the log hourly wage at that percentile, per unit of exposure (a job with every task exposed has core and peripheral exposure averaging 1). 306 occupations weighted by 1980 wage earners; robust standard errors. These are comparisons across occupations in repeated cross sections:
-    relative changes among everyone in a job, not the real wage path of incumbents who stay.</p>
+  <p class="note" id="profile-note">Coefficients from regressions of the change in the log hourly wage at each percentile on core and peripheral exposure to 1980–2020 automation
+    (robots, equipment, software; no AI), entered together. A job with every task exposed has the two averaging 1. 306 occupations weighted by 1980 wage earners; robust standard errors.</p>
 
   <h2 id="outcomes">Dispersion, mean wages, top wages, employment</h2>
   <p class="small" style="margin:0 0 4px">Uses the controls chosen above.</p>
@@ -65,8 +65,8 @@
 
   <h2 id="ai">Which regime each technology brings</h2>
   <div class="card"><div id="shares"></div></div>
-  <p class="note" style="margin-top:8px">Share of US employment in occupations where the technology reaches more of the core than the periphery, and the reverse. 923 O*NET occupations, May 2025 OEWS
-    employment. Exposure, not a forecast. <a href="landscape.html#tech=ai">Every occupation</a></p>
+  <p class="note" style="margin-top:8px">Share of US employment in jobs where each technology reaches more of the core, or more of the periphery. 923 occupations, May 2025 employment.
+    Exposure, not a forecast. <a href="landscape.html#tech=ai">Every occupation</a></p>
 </main>
 <script src="assets/evidence.js"></script>
 </body>
