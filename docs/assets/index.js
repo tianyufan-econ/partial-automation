@@ -197,7 +197,8 @@
     }
     const last = i === STEPS.length - 1;
     $("back").style.visibility = i ? "visible" : "hidden";
-    $("next").textContent = last ? "Find your job on the map" : "Next";
+    if (last) $("next").replaceChildren(PA.el("span", { class: "wide" }, "Find your job on the map"), PA.el("span", { class: "narrow" }, "Find your job"));
+    else $("next").textContent = "Next";
     const dots = $("dots"); dots.replaceChildren();
     STEPS.forEach((_, j) => dots.appendChild(PA.el("span", j === i ? { class: "on" } : {})));
   }

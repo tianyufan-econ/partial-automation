@@ -15,7 +15,8 @@ const PAcharts = {
     svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", PA.css("--axis")).attr("stroke-width", 1.5);
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues([5, 25, 50, 75, 95]).tickFormat((v) => v + "th").tickSizeOuter(0));
     svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSizeOuter(0));
-    svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 6).attr("text-anchor", "middle").attr("font-size", 13).text(`Percentile of the ${opt.unit || "occupation"}'s wage distribution`);
+    svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 6).attr("text-anchor", "middle").attr("font-size", 13).text(W < 560 ? `Wage percentile within the ${opt.unit || "occupation"}`   // phones: the long label is wider than the chart
+      : `Percentile of the ${opt.unit || "occupation"}'s wage distribution`);
     svg.append("text").attr("transform", `translate(14,${(m.t + H - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").attr("font-size", 13).text(opt.ylabel || "Change in log wage per unit of exposure");
     const surface = PA.css("--surface");
     for (const [k, color, name] of S) {

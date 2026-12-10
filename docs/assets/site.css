@@ -273,6 +273,8 @@ footer.site-footer .inner { max-width: var(--maxw); margin: 0 auto; padding: 18p
 .story .cap { font-size: 14px; color: var(--ink-2); min-height: 1.6em; margin: 10px 0 0; }
 /* The step buttons sit above the picture, so they never move; each step takes the room it needs. */
 .story .nav-row { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; }
+.story .nav-row .btn { white-space: nowrap; }
+.story #next .narrow { display: none; }   /* the last step's label: full on wide screens, short on phones */
 .dots { display: flex; gap: 7px; margin-left: 4px; }
 .dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
 .dots span.on { background: var(--ink); }
@@ -401,8 +403,14 @@ details.more summary { cursor: pointer; font-weight: 600; font-size: 16px; }
 @media (max-width: 640px) { .mapcard .legend .muted { display: none; } .zoomctl { position: static; flex-direction: row; justify-content: flex-end; margin-top: 6px; } }
 
 /* Phones: the job card's column headings shorten. */
+/* Phones: the story's buttons stay on one line; the step count is read out but not shown (the dots show it),
+   the last step's button says only "Find your job", and on the narrowest screens the dots drop below. */
 @media (max-width: 640px) {
-  .story .nav-row { margin-bottom: 14px; }
+  .story .nav-row { margin-bottom: 14px; flex-wrap: wrap; row-gap: 8px; }
+  .story .step-n { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .story .dots { margin-left: auto; }
+  .story #next .wide { display: none; }
+  .story #next .narrow { display: inline; }
 }
 .combo li.empty { cursor: default; color: var(--ink-2); display: block; }
 table.data tr.hl td { background: var(--surface-2); }
