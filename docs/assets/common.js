@@ -367,3 +367,12 @@ const PA = (() => {
 
   return { matches, TECH, TECH_SHORT, BIT, exposed, BOTTLENECK, LENS, LENS_NAME, VERDICT, group, GROUPS, load, css, corenessColor, squareColor, endLabel, strip, count, jobTile, tiltColor, fmt, tip, untip, combo, seg, el, hashParams, setHash, init, isDark };
 })();
+
+// Cloudflare Web Analytics for the live site only. Keep local previews offline.
+if (location.hostname === "partialautomation.org" || location.hostname === "www.partialautomation.org") {
+  const beacon = document.createElement("script");
+  beacon.type = "module";
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.dataset.cfBeacon = JSON.stringify({ token: "c4935af3595d44d68913557f42303e78" });
+  document.head.appendChild(beacon);
+}
